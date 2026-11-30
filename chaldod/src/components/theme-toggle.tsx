@@ -18,7 +18,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="press grid size-11 place-items-center rounded-xl border-[3px] border-border bg-card shadow-brutal-sm"
+      className="grid size-11 place-items-center rounded-md border border-white/20 text-paper transition hover:bg-white/10"
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >
       {theme === "dark" ? <Sun className="size-5" /> : <Moon className="size-5" />}

@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   // Native/WASM DB drivers must stay as runtime requires, not bundled.
   serverExternalPackages: ["@electric-sql/pglite"],
   poweredByHeader: false,
+  turbopack: {
+    rules: {
+      "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
+    },
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: process.env.SUPABASE_URL

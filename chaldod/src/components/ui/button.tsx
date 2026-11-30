@@ -4,7 +4,7 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "press inline-flex items-center justify-center gap-2 whitespace-nowrap font-display tracking-wide border-[3px] border-ink shadow-brutal rounded-xl text-ink select-none disabled:opacity-50 disabled:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
+  "press inline-flex items-center justify-center gap-2 whitespace-nowrap font-display tracking-[0.06em] border-2 border-ink shadow-brutal rounded-md text-ink select-none disabled:opacity-50 disabled:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -12,7 +12,9 @@ export const buttonVariants = cva(
         flare: "bg-flare",
         bubble: "bg-bubble",
         sky: "bg-sky",
-        ink: "bg-ink text-paper border-ink",
+        ink: "bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper",
+        brand: "bg-brand text-white border-brand",
+        outline: "bg-transparent text-foreground border-current shadow-none",
         paper: "bg-card text-card-foreground border-border",
         ghost: "border-transparent shadow-none bg-transparent text-foreground hover:bg-muted hover:shadow-none hover:translate-x-0 hover:translate-y-0",
         danger: "bg-danger-bg",

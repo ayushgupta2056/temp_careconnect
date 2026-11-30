@@ -1,59 +1,62 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
-   CHAL DOD design tokens — "Sporty Neubrutalism"
-   Placeholder palette until the real logo lands in /public/brand.
-   Contrast rule (verified): bright fills (volt/flare/bubble/sky)
-   always carry INK text (6.3–17:1). Never use brights as text on paper.
+   CHAL દોડ design tokens: "Editorial Run Club"
+   Taken from @chal.dod: black/white cinematic photography + the logo's blue.
+   Contrast (verified): fills volt(blue)/flare/bubble(bone)/sky(ice) carry INK
+   text (5.9–15:1). --brand (#1860AC) carries WHITE text (6.35:1) and is
+   text-safe on paper (5.6:1). Never use the fill colours as text on paper.
    ───────────────────────────────────────────────────────────── */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  --ink: #0b0b0f;
-  --paper: #fff7e8;
-  --volt: #d4ff3a; /* primary */
-  --flare: #ff5a1f; /* hot accent */
-  --bubble: #ff8ad8; /* playful accent */
-  --sky: #7cc4ff; /* cool accent */
+  --ink: #0a0a0a;
+  --paper: #f4f1ea;
+  --brand: #1860ac; /* logo blue */
+  --volt: #5b8cff; /* electric blue fill (primary) */
+  --flare: #ff4a1c; /* signal red-orange: urgency only */
+  --bubble: #e6e0d3; /* bone */
+  --sky: #c9d9f5; /* ice */
 
   --background: var(--paper);
   --foreground: var(--ink);
-  --card: #ffffff;
+  --card: #fbfaf6;
   --card-foreground: var(--ink);
-  --muted: #f1e9d8;
-  --muted-foreground: #4a4740; /* 8.7:1 on paper */
+  --muted: #e9e5dc;
+  --muted-foreground: #55524b;
   --border: var(--ink);
   --shadow: var(--ink);
   --primary: var(--volt);
   --primary-foreground: var(--ink);
   --accent: var(--flare);
   --accent-foreground: var(--ink);
-  --success: #15803d; /* text-safe on paper */
+  --success: #15803d;
   --success-bg: #bbf7d0;
-  --warning-bg: #fde047;
-  --danger: #b91c1c; /* text-safe on paper */
+  --warning-bg: #fde68a;
+  --danger: #b91c1c;
   --danger-bg: #fecaca;
-  --ring: #2563eb;
+  --ring: #1860ac;
 }
 
 [data-theme="dark"] {
-  --background: #111114;
-  --foreground: #f5efe0;
-  --card: #1b1b21;
-  --card-foreground: #f5efe0;
-  --muted: #24242b;
-  --muted-foreground: #c9c2b2;
-  --border: #f5efe0;
-  --shadow: var(--volt);
+  --background: #0b0b0c;
+  --foreground: #f4f1ea;
+  --card: #141416;
+  --card-foreground: #f4f1ea;
+  --muted: #1d1d20;
+  --muted-foreground: #b3aea4;
+  --border: #3a3a3f;
+  --shadow: #000000;
   --success: #4ade80;
   --danger: #f87171;
-  --ring: #93c5fd;
+  --ring: #8fb0ff;
 }
 
 @theme inline {
   --color-ink: var(--ink);
   --color-paper: var(--paper);
+  --color-brand: var(--brand);
   --color-volt: var(--volt);
   --color-flare: var(--flare);
   --color-bubble: var(--bubble);
@@ -77,11 +80,12 @@
   --color-ring: var(--ring);
 
   --font-display: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
+  --font-guj: "Anek Gujarati Variable", "Anek Gujarati", "Noto Sans Gujarati", sans-serif;
   --font-sans: "Source Sans 3 Variable", "Source Sans 3", system-ui, sans-serif;
 
   --shadow-brutal-sm: 2px 2px 0 var(--shadow);
-  --shadow-brutal: 4px 4px 0 var(--shadow);
-  --shadow-brutal-lg: 8px 8px 0 var(--shadow);
+  --shadow-brutal: 3px 3px 0 var(--shadow);
+  --shadow-brutal-lg: 6px 6px 0 var(--shadow);
 
   --animate-marquee: marquee 28s linear infinite;
   --animate-marquee-reverse: marquee 32s linear infinite reverse;
@@ -91,6 +95,29 @@
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+@keyframes kenburns {
+  from { transform: scale(1.08) translate3d(0, 0, 0); }
+  to { transform: scale(1.22) translate3d(-2%, -3%, 0); }
+}
+@keyframes rise {
+  from { transform: translate3d(0, 105%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--volt) 70%, transparent); }
+  50% { box-shadow: 0 0 0 8px transparent; }
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
 }
 @keyframes wiggle {
   0%, 100% { transform: rotate(-4deg); }
@@ -126,36 +153,43 @@
 @layer components {
   /* The signature card: thick outline + hard offset shadow */
   .brutal {
-    border: 3px solid var(--border);
+    border: 2px solid var(--border);
     box-shadow: var(--shadow-brutal);
-    border-radius: 14px;
+    border-radius: 8px;
   }
   .brutal-sm {
-    border: 2px solid var(--border);
+    border: 1.5px solid var(--border);
     box-shadow: var(--shadow-brutal-sm);
-    border-radius: 10px;
+    border-radius: 6px;
   }
+  [data-theme="dark"] .brutal, [data-theme="dark"] .brutal-sm { box-shadow: none; }
   /* Pressable: lifts on hover, squashes on press */
   .press {
     transition: transform 160ms cubic-bezier(.2,.9,.3,1.4), box-shadow 160ms ease;
   }
-  .press:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
-  .press:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--shadow); transition-duration: 60ms; }
+  @media (hover: hover) {
+    .press:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--shadow); }
+  }
+  .press:active { transform: translate(2px, 2px) scale(.99); box-shadow: 0 0 0 var(--shadow); transition-duration: 60ms; }
 
+  /* Label tag (editorial, rectangular) */
   .sticker {
     display: inline-flex;
     align-items: center;
-    gap: .35rem;
-    border: 2px solid var(--ink);
-    border-radius: 999px;
-    padding: .2rem .7rem;
+    gap: .4rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    padding: .28rem .6rem .2rem;
     font-family: var(--font-display);
-    font-size: 1.05rem;
-    letter-spacing: .04em;
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: .12em;
+    text-transform: uppercase;
     color: var(--ink);
-    box-shadow: 2px 2px 0 var(--ink);
     white-space: nowrap;
   }
+  .font-guj { font-family: var(--font-guj); }
+  .text-outline { -webkit-text-stroke: 1.5px currentColor; color: transparent; }
 
   /* Film-grain texture overlay (pure CSS/SVG, ~0 bytes of images) */
   .grain::after {
@@ -172,6 +206,22 @@
   .dot-grid {
     background-image: radial-gradient(color-mix(in oklab, var(--foreground) 22%, transparent) 1.2px, transparent 1.2px);
     background-size: 18px 18px;
+  }
+}
+
+/* Scroll reveal as progressive enhancement: content is visible by default
+   (SSR, no-JS, crawlers, LCP); browsers with scroll-driven animations lift it in. */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
   }
 }
 

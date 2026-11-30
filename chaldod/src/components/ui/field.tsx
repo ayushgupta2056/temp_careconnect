@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 const control =
-  "w-full rounded-xl border-[3px] border-border bg-card text-card-foreground px-4 text-base placeholder:text-muted-foreground/80 shadow-brutal-sm transition focus-visible:outline-none focus-visible:ring-0 focus:shadow-brutal focus:-translate-y-px aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg/30 disabled:opacity-60";
+  "w-full rounded-md border-2 border-border bg-card text-card-foreground px-4 text-base placeholder:text-muted-foreground/80 shadow-brutal-sm transition focus-visible:outline-none focus-visible:ring-0 focus:shadow-brutal focus:-translate-y-px aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg/30 disabled:opacity-60";
 
 export function Input({ className, ...props }: React.ComponentProps<"input">) {
   return <input className={cn(control, "h-12", className)} {...props} />;

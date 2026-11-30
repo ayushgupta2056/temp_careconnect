@@ -17,9 +17,9 @@ const tones: Record<StickerTone, string> = {
   danger: "bg-danger-bg",
 };
 
-/** Tilted sticker badge, e.g. SELLING FAST. */
-export function Sticker({ tone = "volt", tilt = 0, className, ...props }: React.ComponentProps<"span"> & { tone?: StickerTone; tilt?: number }) {
-  return <span className={cn("sticker", tones[tone], className)} style={{ transform: tilt ? `rotate(${tilt}deg)` : undefined }} {...props} />;
+/** Editorial label tag. `tilt` is accepted for compatibility but intentionally ignored (no playful rotation). */
+export function Sticker({ tone = "volt", tilt: _tilt, className, ...props }: React.ComponentProps<"span"> & { tone?: StickerTone; tilt?: number }) {
+  return <span className={cn("sticker", tones[tone], className)} {...props} />;
 }
 
 export function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
@@ -30,8 +30,8 @@ export function SectionHeading({ kicker, title, className, children }: { kicker?
   return (
     <div className={cn("mb-8 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between", className)}>
       <div>
-        {kicker && <p className="mb-2 font-display text-xl tracking-widest text-muted-foreground">{kicker}</p>}
-        <h2 className="text-5xl md:text-7xl">{title}</h2>
+        {kicker && <p className="mb-3 flex items-center gap-3 font-display text-lg tracking-[0.2em] text-muted-foreground"><span aria-hidden className="h-0.5 w-8 bg-volt" />{kicker}</p>}
+        <h2 className="text-6xl md:text-8xl">{title}</h2>
       </div>
       {children}
     </div>
@@ -41,7 +41,7 @@ export function SectionHeading({ kicker, title, className, children }: { kicker?
 export function EmptyState({ icon, title, body, action }: { icon?: React.ReactNode; title: string; body?: string; action?: React.ReactNode }) {
   return (
     <div className="brutal flex flex-col items-center gap-3 bg-card px-6 py-12 text-center dot-grid">
-      {icon && <div className="grid size-16 place-items-center rounded-full border-[3px] border-ink bg-volt text-ink">{icon}</div>}
+      {icon && <div className="grid size-16 place-items-center rounded-full border-2 border-ink bg-volt text-ink">{icon}</div>}
       <h3 className="text-4xl">{title}</h3>
       {body && <p className="max-w-md text-muted-foreground">{body}</p>}
       {action}

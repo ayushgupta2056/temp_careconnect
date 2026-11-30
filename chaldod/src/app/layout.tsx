@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource/bebas-neue/400.css";
 import "@fontsource-variable/source-sans-3/index.css";
+import "@fontsource-variable/anek-gujarati/wdth.css";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 
@@ -8,8 +9,8 @@ const APP_URL = (process.env.APP_URL ?? process.env.RENDER_EXTERNAL_URL ?? "http
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
-  title: { default: "Chal Dod: Run Club", template: "%s · Chal Dod" },
-  description: "Book your spot at the next Chal Dod community run. 3K, 4K, 5K, every pace welcome. @chal.dod",
+  title: { default: "Chal Dod (ચલ દોડ): Vadodara Run Club", template: "%s · Chal Dod" },
+  description: "Vadodara's social run club. Book your spot at the next Chal Dod run: 3K, 5K and more, every pace welcome. @chal.dod",
   applicationName: "Chal Dod",
   openGraph: { type: "website", siteName: "Chal Dod", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
@@ -20,13 +21,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fff7e8" },
-    { media: "(prefers-color-scheme: dark)", color: "#111114" },
+    { media: "(prefers-color-scheme: light)", color: "#0b0b0c" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
   ],
 };
 
-// Sets data-theme before paint (no flash). Stored choice wins, else system preference.
-const themeScript = `(function(){try{var t=localStorage.getItem('cd-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})()`;
+// Sets data-theme before paint (no flash). Stored choice wins, else dark (the brand's cinematic default).
+const themeScript = `(function(){try{var t=localStorage.getItem('cd-theme');if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

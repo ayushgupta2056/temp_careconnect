@@ -1,0 +1,115 @@
+# Chal Dod (ચલ દોડ): Render Blueprint
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Deploy: Render Dashboard → New → Blueprint → pick this repo. Render reads this
+# file, creates the web service + Postgres database, generates the secrets and
+# asks you for every `sync: false` value (ADMIN_EMAIL, ADMIN_PASSWORD, APP_URL, ...).
+#
+# FREE TIER CAVEATS (read before you announce a run):
+#  - Free web services SLEEP after ~15 minutes without traffic. The first visit
+#    after that takes 30-60 s to wake up. A paid instance (or an external pinger
+#    hitting /api/health) avoids a cold start while people are booking.
+#  - Free Render Postgres databases EXPIRE after a fixed period (30 days at the
+#    time of writing) and are deleted after a short grace period. Check Render's
+#    current free-tier terms, upgrade the database, or move DATABASE_URL to
+#    Supabase (see README → "Switching to Supabase") BEFORE it expires.
+#  - The local disk is EPHEMERAL: anything written to .data/ (e.g. images uploaded
+#    in /admin with STORAGE_PROVIDER=local) disappears on every deploy/restart.
+#    Use STORAGE_PROVIDER=supabase for real uploads.
+#  - Render cron jobs are a paid feature. Use a free external pinger for
+#    /api/cron/tick instead (README → "Cron").
+
+services:
+  - type: web
+    name: chaldod
+    runtime: node
+    plan: free
+    region: singapore
+    # The repository root contains other folders; the app lives in ./chaldod.
+    rootDir: chaldod
+    # --include=dev: NODE_ENV=production would otherwise make `npm ci` skip the
+    # devDependencies (TypeScript, Tailwind) that `next build` needs.
+    buildCommand: npm ci --include=dev && npm run build
+    # `next start` reads $PORT; -H 0.0.0.0 makes it listen on all interfaces.
+    startCommand: npm run start -- -H 0.0.0.0 -p $PORT
+    healthCheckPath: /api/health
+    envVars:
+      # ── Core ─────────────────────────────────────────────
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Public base URL, e.g. https://chaldod.onrender.com or https://chaldod.in.
+      # If you leave it unset, RENDER_EXTERNAL_URL (set by Render) is used
+      # automatically. Do not save it as an empty string: fill it or delete it.
+      - key: APP_URL
+        sync: false
+
+      # ── Secrets (generated once by Render, never shown in this file) ──
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: QR_SECRET
+        generateValue: true
+      - key: TICKET_SECRET
+        generateValue: true
+      - key: MOCK_PAYMENT_SECRET
+        generateValue: true
+      - key: MOCK_WEBHOOK_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+
+      # ── Database ─────────────────────────────────────────
+      # Migrations in supabase/migrations run automatically on boot.
+      - key: DATABASE_URL
+        fromDatabase:
+          name: chaldod-db
+          property: connectionString
+
+      # ── Adapters ─────────────────────────────────────────
+      - key: PAYMENT_PROVIDER
+        value: mock # switch to "razorpay" once the RAZORPAY_* keys below are set
+      - key: EMAIL_PROVIDER
+        value: outbox # emails are stored and viewable in /admin; "resend" sends them
+      - key: STORAGE_PROVIDER
+        value: local # ephemeral on Render; switch to "supabase" for real uploads
+
+      # ── Bootstrap ────────────────────────────────────────
+      # Seeds the events taken from @chal.dod Instagram posts on an empty DB.
+      # Set to "0" once you have entered real events.
+      - key: SEED_DEMO
+        value: "1"
+      # First admin account, created only when the database has no admin yet.
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+
+      # ── For later: Razorpay (README → "Razorpay") ────────
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+
+      # ── For later: Resend email (README → "Resend") ──────
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false # e.g. Chal Dod <tickets@your-domain.in>
+
+      # ── For later: Supabase Storage (README → "Switching to Supabase") ──
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+
+databases:
+  - name: chaldod-db
+    plan: free
+    region: singapore
+    databaseName: chaldod
+    user: chaldod
+    # No external access; only services in this Render account can connect.
+    ipAllowList: []
