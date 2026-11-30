@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 46, "column": 0}, "map": {"version":3,"sources":["file:///home/user/temp_careconnect/chaldod/src/components/providers.tsx"],"sourcesContent":["\"use client\";\n\nimport { MotionConfig } from \"motion/react\";\nimport { Toaster } from \"sonner\";\n\nexport function Providers({ children }: { children: React.ReactNode }) {\n  return (\n    <MotionConfig reducedMotion=\"user\">\n      {children}\n      <Toaster\n        position=\"top-center\"\n        toastOptions={{\n          classNames: {\n            toast: \"!rounded-xl !border-[3px] !border-ink !shadow-[4px_4px_0_#0b0b0f] !bg-paper !text-ink !font-sans\",\n            title: \"!font-bold\",\n          },\n        }}\n      />\n    </MotionConfig>\n  );\n}\n"],"names":["Providers","children","reducedMotion","position","toastOptions","classNames","toast","title"],"mappings":";;;;;AAEA;AACA;AAHA;;;;AAKO,SAASA,UAAU,EAAEC,QAAQ,EAAiC;IACnE,qBACE,8OAAC,sMAAY;QAACC,eAAc;;YACzBD;0BACD,8OAAC,mJAAO;gBACNE,UAAS;gBACTC,cAAc;oBACZC,YAAY;wBACVC,OAAO;wBACPC,OAAO;oBACT;gBACF;;;;;;;;;;;;AAIR"}}]
-}

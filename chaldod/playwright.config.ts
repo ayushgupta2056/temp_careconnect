@@ -25,7 +25,8 @@ export default defineConfig({
   projects: [
     // Mobile first: ~90% of bookers are on phones.
     { name: "mobile-chromium", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
-    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
+    // API-level payment specs are viewport-independent: run them once (mobile).
+    { name: "desktop-chromium", testIgnore: /payments\.spec\.ts/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
   ],
   webServer: {
     command: `npx next dev -p ${PORT}`,
