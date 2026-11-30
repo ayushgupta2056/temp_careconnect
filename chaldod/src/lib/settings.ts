@@ -12,6 +12,8 @@ export const settingsSchema = z.object({
   supportEmail: z.string().email(),
   supportPhone: z.string().max(20).default(""),
   gstin: z.string().max(20).default(""),
+  /** Show live seat counts ("120 spots left", fill bars) on the public site. */
+  showSpotsLeft: z.boolean().default(false),
 });
 
 export type AppSettings = z.infer<typeof settingsSchema>;
@@ -23,6 +25,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   supportEmail: "hello@chaldod.example",
   supportPhone: "",
   gstin: "",
+  showSpotsLeft: false,
 };
 
 export function toFeeSettings(s: AppSettings): FeeSettings {

@@ -5,14 +5,14 @@ import { EventArt } from "@/components/brand";
 import { Sticker } from "@/components/ui/misc";
 import type { EventView } from "@/lib/services/events";
 import { formatINR } from "@/lib/money";
-import { cn, dateParts, formatEventDate, formatEventTime } from "@/lib/utils";
+import { cn, formatEventDate, formatEventTime } from "@/lib/utils";
 
-export function availabilityBadge(e: Pick<EventView, "remaining" | "capacity" | "bookingState">) {
+export function availabilityBadge(e: Pick<EventView, "remaining" | "capacity" | "bookingState" | "showSpots">) {
   if (e.bookingState === "past") return { label: "Completed", tone: "paper" as const };
   if (e.bookingState === "sold_out") return { label: "Sold out", tone: "ink" as const };
   if (e.bookingState === "closed") return { label: "Bookings closed", tone: "paper" as const };
   if (e.bookingState === "not_open") return { label: "Opening soon", tone: "sky" as const };
-  if (e.remaining <= 10) return { label: `Last ${e.remaining} spots`, tone: "flare" as const };
+  if (e.remaining <= 10) return { label: e.showSpots ? `Last ${e.remaining} spots` : "Almost gone", tone: "flare" as const };
   if (e.remaining / Math.max(e.capacity, 1) <= 0.3) return { label: "Selling fast", tone: "flare" as const };
   return null;
 }
@@ -30,7 +30,6 @@ export function EventPoster({ e, className, priority, sizes, portrait, meta }: {
 }
 
 export function EventCard({ e, index = 0 }: { e: EventView; index?: number }) {
-  const d = dateParts(e.startsAt);
   const badge = availabilityBadge(e);
   const pct = e.capacity ? Math.round(((e.seatsSold + e.seatsHeld) / e.capacity) * 100) : 0;
   return (
@@ -42,11 +41,7 @@ export function EventCard({ e, index = 0 }: { e: EventView; index?: number }) {
       >
         <div className="relative aspect-[16/10] overflow-hidden">
           <EventPoster e={e} priority={index < 2} className="h-full transition duration-700 group-hover/card:scale-105" />
-          <div className="absolute left-3 top-3 flex flex-col items-center rounded-lg bg-paper px-2.5 py-1 text-ink shadow-lg">
-            <span className="font-display text-sm leading-none tracking-widest">{d.month}</span>
-            <span className="font-display text-4xl leading-none">{d.day}</span>
-            <span className="font-display text-xs leading-none tracking-widest">{d.weekday}</span>
-          </div>
+          
           {badge && (
             <Sticker tone={badge.tone} className="absolute right-3 top-3 border-transparent">
               {badge.label}
@@ -67,7 +62,7 @@ export function EventCard({ e, index = 0 }: { e: EventView; index?: number }) {
               </span>
             ))}
           </div>
-          {e.bookingState === "open" && (
+          {e.bookingState === "open" && e.showSpots && (
             <div>
               <div className="flex justify-between text-xs font-bold uppercase tracking-wide">
                 <span>{e.remaining} spots left</span>

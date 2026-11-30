@@ -46,7 +46,7 @@ function NextRunCard({ e }: { e: EventView }) {
         <p className="truncate text-sm text-paper/75">
           {formatEventDate(e.startsAt)} · {formatEventTime(e.startsAt)} · {e.venueName}
         </p>
-        {e.bookingState === "open" && (
+        {e.bookingState === "open" && e.showSpots && (
           <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/15" aria-hidden>
             <div className="h-full rounded-full bg-volt" style={{ width: `${Math.max(pct, 6)}%` }} />
           </div>
@@ -58,7 +58,7 @@ function NextRunCard({ e }: { e: EventView }) {
           <ArrowRight className="size-5" />
         </span>
       </div>
-      <span className="sr-only">{e.remaining} spots left</span>
+      {e.showSpots && <span className="sr-only">{e.remaining} spots left</span>}
     </Link>
   );
 }

@@ -30,6 +30,7 @@ type S = {
   supportEmail: string;
   supportPhone: string;
   gstin: string;
+  showSpots: boolean;
 };
 
 const pctStr = (bps: number) => String(bps / 100);
@@ -54,6 +55,7 @@ function fromSettings(s: AppSettings): S {
     supportEmail: s.supportEmail,
     supportPhone: s.supportPhone,
     gstin: s.gstin,
+    showSpots: s.showSpotsLeft,
   };
 }
 
@@ -86,6 +88,7 @@ function toSettings(f: S): { value?: AppSettings; errors: Record<string, string>
       supportEmail: f.supportEmail.trim(),
       supportPhone: f.supportPhone.trim(),
       gstin: f.gstin.trim().toUpperCase(),
+      showSpotsLeft: f.showSpots,
     },
   };
 }
@@ -196,6 +199,16 @@ export function SettingsForm({ initial, integrations }: { initial: AppSettings; 
                 <Input {...fieldAria("s-pct", errors.percent)} inputMode="decimal" value={f.percent} onChange={(e) => set({ percent: e.target.value })} />
               </Field>
             )}
+          </Section>
+
+          <Section title="Public site">
+            <div className="flex items-start gap-3">
+              <Switch id="s-spots" checked={f.showSpots} onCheckedChange={(v) => set({ showSpots: v })} />
+              <label htmlFor="s-spots">
+                <span className="block font-semibold">Show spots left to runners</span>
+                <span className="block text-sm text-muted-foreground">When off, the site hides seat counts and fill bars. &quot;Sold out&quot; and &quot;Selling fast&quot; still show.</span>
+              </label>
+            </div>
           </Section>
 
           <Section title="GST">

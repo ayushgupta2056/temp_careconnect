@@ -117,7 +117,7 @@ export default async function EventPage(props: PageProps<"/events/[slug]">) {
                     <div className="mt-4 flex items-end justify-between">
                       <span className="font-display text-4xl">{formatINR(c.pricePaise)}</span>
                       <span className={cn("rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide", soldOut ? "bg-foreground text-background" : c.remaining <= 10 ? "bg-flare text-ink" : "bg-muted text-foreground")}>
-                        {soldOut ? "Sold out" : c.remaining <= 10 ? `Only ${c.remaining} left` : `${c.remaining} spots left`}
+                        {soldOut ? "Sold out" : e.showSpots ? (c.remaining <= 10 ? `Only ${c.remaining} left` : `${c.remaining} spots left`) : c.remaining <= 10 ? "Almost gone" : "Available"}
                       </span>
                     </div>
                   </li>
@@ -185,7 +185,7 @@ export default async function EventPage(props: PageProps<"/events/[slug]">) {
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-background/80 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl md:hidden">
         <div className="flex items-center justify-between gap-3">
           <p className="min-w-0">
-            <span className="block text-xs font-bold uppercase tracking-wide text-muted-foreground">{e.bookable ? `${e.remaining} spots left · from` : "From"}</span>
+            <span className="block text-xs font-bold uppercase tracking-wide text-muted-foreground">{e.bookable && e.showSpots ? `${e.remaining} spots left · from` : "From"}</span>
             <span className="font-display text-3xl leading-none">{e.fromPricePaise !== null ? formatINR(e.fromPricePaise) : "TBA"}</span>
           </p>
           <BookCta e={e} className="shrink-0" />

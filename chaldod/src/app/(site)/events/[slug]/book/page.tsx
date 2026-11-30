@@ -58,6 +58,7 @@ export default async function BookPage(props: PageProps<"/events/[slug]/book">) 
           categories: e.categories.map((c) => ({ id: c.id, name: c.name, pricePaise: c.pricePaise, remaining: c.remaining, description: c.description })),
         }}
         fields={fields}
+        showSpots={e.showSpots}
         retry={retry}
       />
     </Container>

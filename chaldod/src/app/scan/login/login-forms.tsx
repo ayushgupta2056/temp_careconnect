@@ -86,11 +86,11 @@ export function ScanLoginForms({ events }: { events: PinEventOption[] }) {
   return (
     <Tabs defaultValue="email">
       <TabsList aria-label="Sign-in method" className="grid grid-cols-2">
-        <TabsTrigger value="email" className="justify-center">
+        <TabsTrigger value="email" className="justify-center whitespace-nowrap px-2 text-lg sm:text-xl">
           <Mail aria-hidden /> Email
         </TabsTrigger>
-        <TabsTrigger value="pin" className="justify-center">
-          <KeyRound aria-hidden /> Event PIN
+        <TabsTrigger value="pin" className="justify-center whitespace-nowrap px-2 text-lg sm:text-xl">
+          <KeyRound aria-hidden /> PIN
         </TabsTrigger>
       </TabsList>
       <TabsContent value="email">

@@ -129,6 +129,7 @@ function AttendeeField({
   error,
   cats,
   catAvailable,
+  showSpots,
 }: {
   f: FormField;
   idx: number;
@@ -137,6 +138,7 @@ function AttendeeField({
   error?: string;
   cats: Cat[];
   catAvailable: (catId: string) => boolean;
+  showSpots?: boolean;
 }) {
   const id = `a${idx}-${f.key}`;
   const aria = fieldAria(id, error, f.help);
@@ -162,7 +164,7 @@ function AttendeeField({
                 <input type="radio" name={id} value={c.id} checked={checked} disabled={disabled} onChange={() => onChange(c.id)} className="sr-only" />
                 <span className="font-display text-3xl leading-none">{c.name}</span>
                 <span className="text-sm font-semibold">{formatINR(c.pricePaise)}</span>
-                <span className={cn("text-xs font-bold uppercase", checked ? "text-ink/80" : "text-muted-foreground")}>{c.remaining === 0 ? "Sold out" : disabled ? "No spots left" : `${c.remaining} left`}</span>
+                <span className={cn("text-xs font-bold uppercase", checked ? "text-ink/80" : "text-muted-foreground")}>{c.remaining === 0 ? "Sold out" : disabled ? "No spots left" : showSpots ? `${c.remaining} left` : "Available"}</span>
                 {checked && <Check className="absolute right-2 top-2 size-5" aria-hidden />}
               </label>
             );
@@ -252,7 +254,7 @@ function AttendeeField({
 
 /* ───────────────────────── main flow ───────────────────────── */
 
-export function BookingFlow({ event, fields, retry }: { event: EventInfo; fields: FormField[]; retry: RetryBooking | null }) {
+export function BookingFlow({ event, fields, retry, showSpots = false }: { event: EventInfo; fields: FormField[]; retry: RetryBooking | null; showSpots?: boolean }) {
   const storageKey = `cd-book-${event.id}`;
   const visible = useMemo(() => fields.filter((f) => !f.hidden), [fields]);
   const maxQty = Math.max(0, Math.min(event.maxPerBooking, event.remaining));
@@ -345,7 +347,7 @@ export function BookingFlow({ event, fields, retry }: { event: EventInfo; fields
     const c = contactValidator.safeParse(contact);
     if (!c.success) for (const issue of c.error.issues) errs[`contact.${issue.path.join(".")}`] ??= issue.message;
     for (const cat of event.categories) {
-      if ((counts[cat.id] ?? 0) > cat.remaining) errs[`cat.${cat.id}`] = cat.remaining === 0 ? `${cat.name} is sold out.` : `Only ${cat.remaining} spots left in ${cat.name}.`;
+      if ((counts[cat.id] ?? 0) > cat.remaining) errs[`cat.${cat.id}`] = cat.remaining === 0 ? `${cat.name} is sold out.` : (showSpots ? `Only ${cat.remaining} spots left in ${cat.name}.` : `Not enough spots left in ${cat.name}.`);
     }
     setErrors(errs);
     if (Object.keys(errs).length) {
@@ -522,7 +524,7 @@ export function BookingFlow({ event, fields, retry }: { event: EventInfo; fields
               </div>
               {qty >= maxQty && maxQty > 0 && (
                 <p className="mt-2 text-center text-sm font-semibold text-muted-foreground">
-                  {maxQty < event.maxPerBooking ? `Only ${maxQty} spots left.` : `Max ${event.maxPerBooking} per booking.`}
+                  {maxQty < event.maxPerBooking ? (showSpots ? `Only ${maxQty} spots left.` : "That is all the spots we can offer right now.") : `Max ${event.maxPerBooking} per booking.`}
                 </p>
               )}
               <ul className="mt-8 grid gap-3 sm:grid-cols-3" aria-label="Availability">
@@ -531,13 +533,13 @@ export function BookingFlow({ event, fields, retry }: { event: EventInfo; fields
                     <span className="font-display text-3xl">{c.name}</span>
                     <span className="text-right">
                       <span className="block font-bold">{formatINR(c.pricePaise)}</span>
-                      <span className="text-xs font-bold uppercase text-muted-foreground">{c.remaining === 0 ? "Sold out" : `${c.remaining} left`}</span>
+                      <span className="text-xs font-bold uppercase text-muted-foreground">{c.remaining === 0 ? "Sold out" : showSpots ? `${c.remaining} left` : "Available"}</span>
                     </span>
                   </li>
                 ))}
               </ul>
               <Button size="lg" className="mt-8 w-full" onClick={() => goto(1)} disabled={maxQty === 0}>
-                Next: runner details <ArrowRight />
+                Runner details <ArrowRight />
               </Button>
             </section>
           )}
@@ -570,6 +572,7 @@ export function BookingFlow({ event, fields, retry }: { event: EventInfo; fields
                           onChange={(v) => update(i, f.key, v)}
                           error={errors[`attendees.${i}.${f.key}`]}
                           cats={event.categories}
+                          showSpots={showSpots}
                           catAvailable={(catId) => (counts[catId] ?? 0) < (event.categories.find((c) => c.id === catId)?.remaining ?? 0)}
                         />
                       ))}

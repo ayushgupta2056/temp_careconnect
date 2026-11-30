@@ -4,6 +4,7 @@ import { getDb, schema as s } from "../db";
 import type { Event, RunCategory } from "../db/schema";
 import { DEFAULT_FORM_FIELDS, type FormField } from "../form-schema";
 import { releaseExpiredHolds } from "./bookings";
+import { getSettings } from "./settings";
 
 export type CategoryView = RunCategory & { remaining: number };
 export type EventView = Event & {
@@ -12,6 +13,8 @@ export type EventView = Event & {
   fromPricePaise: number | null;
   bookable: boolean;
   bookingState: "open" | "not_open" | "closed" | "sold_out" | "past" | "draft";
+  /** Admin setting: reveal live seat counts publicly. */
+  showSpots: boolean;
 };
 
 export function bookingState(e: Event, remaining: number, now = new Date()): EventView["bookingState"] {
@@ -24,7 +27,7 @@ export function bookingState(e: Event, remaining: number, now = new Date()): Eve
   return "open";
 }
 
-function toView(e: Event, cats: RunCategory[]): EventView {
+function toView(e: Event, cats: RunCategory[], showSpots = false): EventView {
   const eventRemaining = Math.max(0, e.capacity - e.seatsHeld - e.seatsSold);
   const categories = cats
     .filter((c) => c.active)
@@ -39,6 +42,7 @@ function toView(e: Event, cats: RunCategory[]): EventView {
     fromPricePaise: prices.length ? Math.min(...prices) : null,
     bookable: state === "open",
     bookingState: state,
+    showSpots,
   };
 }
 
@@ -46,7 +50,8 @@ async function withCategories(evs: Event[]): Promise<EventView[]> {
   if (!evs.length) return [];
   const db = await getDb();
   const cats = await db.select().from(s.runCategories).where(inArray(s.runCategories.eventId, evs.map((e) => e.id)));
-  return evs.map((e) => toView(e, cats.filter((c) => c.eventId === e.id)));
+  const { showSpotsLeft } = await getSettings();
+  return evs.map((e) => toView(e, cats.filter((c) => c.eventId === e.id), showSpotsLeft));
 }
 
 export async function listUpcomingEvents(): Promise<EventView[]> {
