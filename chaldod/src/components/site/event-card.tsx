@@ -41,8 +41,8 @@ export function EventCard({ e, index = 0 }: { e: EventView; index?: number }) {
         aria-label={`${e.title}, ${formatEventDate(e.startsAt)}${badge ? `, ${badge.label}` : ""}`}
       >
         <div className="relative aspect-[16/10] overflow-hidden">
-          <EventPoster e={e} priority={index < 2} meta={e.categories.map((c) => c.name).join(" · ")} className="h-full transition duration-700 group-hover/card:scale-105" />
-          <div className="absolute bottom-3 left-3 flex flex-col items-center rounded-sm bg-paper px-3 py-1.5 text-ink">
+          <EventPoster e={e} priority={index < 2} className="h-full transition duration-700 group-hover/card:scale-105" />
+          <div className="absolute left-3 top-3 flex flex-col items-center rounded-lg bg-paper px-2.5 py-1 text-ink shadow-lg">
             <span className="font-display text-sm leading-none tracking-widest">{d.month}</span>
             <span className="font-display text-4xl leading-none">{d.day}</span>
             <span className="font-display text-xs leading-none tracking-widest">{d.weekday}</span>

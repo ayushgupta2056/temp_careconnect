@@ -95,11 +95,33 @@ export function EventArt({ title, accent, seed, className, portrait, meta }: { t
   const W = 400;
   const H = portrait ? 500 : 260;
   const uid = `ea${h.toString(36)}`;
-  const words = title.toUpperCase().split(/\s+/).slice(0, 3);
-  const longest = Math.max(...words.map((w) => w.length), 3);
-  const fs = Math.min(portrait ? 120 : 92, Math.floor(360 / (longest * 0.43)));
-  const lh = fs * 0.88;
-  const baseY = H - 26 - (words.length - 1) * lh;
+  // Fit any title length: greedy-wrap into ≤3 lines, then size by BOTH width and height
+  // so long names never overflow the frame (Bebas glyph ≈ 0.43em wide).
+  const maxW = 340;
+  const topSafe = meta ? 90 : 72;
+  const avail = H - topSafe - 30;
+  const fit = (lines: string[]) => Math.min(portrait ? 120 : 92, Math.floor(maxW / (Math.max(...lines.map((l) => l.length), 3) * 0.43)), Math.floor(avail / (lines.length * 0.9)));
+  const wrap = (n: number) => {
+    const ws = title.toUpperCase().split(/\s+/).filter(Boolean);
+    const target = Math.ceil(ws.join(" ").length / n);
+    const out: string[] = [];
+    for (const w of ws) {
+      const last = out[out.length - 1];
+      if (last && (last + " " + w).length <= target && out.length >= 1) out[out.length - 1] = last + " " + w;
+      else out.push(w);
+    }
+    while (out.length > 3) out.splice(1, 2, out[1] + " " + out[2]);
+    return out;
+  };
+  let words = wrap(1);
+  let fs = fit(words);
+  for (const n of [2, 3]) {
+    const w = wrap(n);
+    const f = fit(w);
+    if (f > fs) { words = w; fs = f; }
+  }
+  const lh = fs * 0.9;
+  const baseY = H - 30 - (words.length - 1) * lh;
   const streaks = Array.from({ length: 7 }, (_, i) => ({ y: 18 + ((r(97, i) + i * 53) % (H - 60)), w: 120 + r(220, i + 2), x: r(200, i + 4) - 40, o: 0.12 + (r(5, i) / 20) }));
   return (
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className={cn("block h-full w-full", className)} role="img" aria-label={`${title} poster`}>
