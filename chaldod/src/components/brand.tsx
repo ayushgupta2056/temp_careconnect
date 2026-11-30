@@ -88,7 +88,7 @@ function hash(s: string) {
  * Generated editorial poster for events without a photo: dark, grainy, motion-blur
  * speed streaks, huge condensed title. Deterministic per event, zero network.
  */
-export function EventArt({ title, accent, seed, className, portrait, meta }: { title: string; accent?: string | null; seed: string; className?: string; big?: boolean; portrait?: boolean; meta?: string }) {
+export function EventArt({ title, accent, seed, className, portrait, meta, date }: { title: string; accent?: string | null; seed: string; className?: string; big?: boolean; portrait?: boolean; meta?: string; date?: { day: string; month: string; weekday: string } }) {
   const c = ART[accent ?? "volt"] ?? ART.volt;
   const h = hash(seed);
   const r = (n: number, i: number) => (h >>> (i * 3)) % n;
@@ -97,9 +97,9 @@ export function EventArt({ title, accent, seed, className, portrait, meta }: { t
   const uid = `ea${h.toString(36)}`;
   // Fit any title length: greedy-wrap into ≤3 lines, then size by BOTH width and height
   // so long names never overflow the frame (Bebas glyph ≈ 0.43em wide).
-  const maxW = 340;
-  const topSafe = meta ? 90 : 72;
-  const avail = H - topSafe - 30;
+  const maxW = 352;
+  const topSafe = date ? 96 : meta ? 84 : 66;
+  const avail = H - topSafe - 22;
   const fit = (lines: string[]) => Math.min(portrait ? 120 : 92, Math.floor(maxW / (Math.max(...lines.map((l) => l.length), 3) * 0.43)), Math.floor(avail / (lines.length * 0.9)));
   const wrap = (n: number) => {
     const ws = title.toUpperCase().split(/\s+/).filter(Boolean);
@@ -113,15 +113,14 @@ export function EventArt({ title, accent, seed, className, portrait, meta }: { t
     while (out.length > 3) out.splice(1, 2, out[1] + " " + out[2]);
     return out;
   };
-  let words = wrap(1);
-  let fs = fit(words);
-  for (const n of [2, 3]) {
-    const w = wrap(n);
-    const f = fit(w);
-    if (f > fs) { words = w; fs = f; }
-  }
+  // Prefer a stacked poster (more lines) unless it costs >20% font size.
+  const cands = [1, 2, 3].map((n) => { const w = wrap(n); return { w, f: fit(w) }; });
+  const best = Math.max(...cands.map((c) => c.f));
+  const pick = [...cands].reverse().find((c) => c.w.length > 1 && c.f >= best * 0.93) ?? cands.find((c) => c.f === best)!;
+  const words = pick.w;
+  const fs = pick.f;
   const lh = fs * 0.9;
-  const baseY = H - 30 - (words.length - 1) * lh;
+  const baseY = H - 24 - (words.length - 1) * lh;
   const streaks = Array.from({ length: 7 }, (_, i) => ({ y: 18 + ((r(97, i) + i * 53) % (H - 60)), w: 120 + r(220, i + 2), x: r(200, i + 4) - 40, o: 0.12 + (r(5, i) / 20) }));
   return (
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className={cn("block h-full w-full", className)} role="img" aria-label={`${title} poster`}>
@@ -148,7 +147,14 @@ export function EventArt({ title, accent, seed, className, portrait, meta }: { t
       <text x="34" y="48" fontFamily="Bebas Neue, Impact, sans-serif" fontSize="17" letterSpacing="3" fill="#F4F1EA" opacity=".8">
         CHAL DOD · VADODARA
       </text>
-      <circle cx={W - 40} cy="42" r="5" fill={c.accent} />
+      {date ? (
+        <g fontFamily="Bebas Neue, Impact, sans-serif" textAnchor="end">
+          <text x={W - 32} y="74" fontSize="40" fill="#F4F1EA" letterSpacing="0.5">{date.day}</text>
+          <text x={W - 32} y="90" fontSize="13" fill={c.accent} letterSpacing="2">{`${date.month} · ${date.weekday}`}</text>
+        </g>
+      ) : (
+        <circle cx={W - 40} cy="42" r="5" fill={c.accent} />
+      )}
       {meta && (
         <text x="34" y="70" fontFamily="Bebas Neue, Impact, sans-serif" fontSize="15" letterSpacing="2.5" fill={c.accent}>
           {meta}

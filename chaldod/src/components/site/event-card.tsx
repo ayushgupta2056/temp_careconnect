@@ -5,7 +5,7 @@ import { EventArt } from "@/components/brand";
 import { Sticker } from "@/components/ui/misc";
 import type { EventView } from "@/lib/services/events";
 import { formatINR } from "@/lib/money";
-import { cn, formatEventDate, formatEventTime } from "@/lib/utils";
+import { cn, dateParts, formatEventDate, formatEventTime } from "@/lib/utils";
 
 export function availabilityBadge(e: Pick<EventView, "remaining" | "capacity" | "bookingState" | "showSpots">) {
   if (e.bookingState === "past") return { label: "Completed", tone: "paper" as const };
@@ -17,13 +17,13 @@ export function availabilityBadge(e: Pick<EventView, "remaining" | "capacity" | 
   return null;
 }
 
-export function EventPoster({ e, className, priority, sizes, portrait, meta }: { e: Pick<EventView, "bannerUrl" | "title" | "accent" | "id">; className?: string; priority?: boolean; sizes?: string; portrait?: boolean; meta?: string }) {
+export function EventPoster({ e, className, priority, sizes, portrait, meta }: { e: Pick<EventView, "bannerUrl" | "title" | "accent" | "id"> & { startsAt?: Date }; className?: string; priority?: boolean; sizes?: string; portrait?: boolean; meta?: string }) {
   return (
     <div className={cn("relative overflow-hidden", className)}>
       {e.bannerUrl ? (
         <Image src={e.bannerUrl} alt="" fill sizes={sizes ?? "(max-width: 768px) 100vw, 50vw"} className="object-cover" priority={priority} />
       ) : (
-        <EventArt title={e.title} accent={e.accent} seed={e.id} portrait={portrait} meta={meta} />
+        <EventArt title={e.title} accent={e.accent} seed={e.id} portrait={portrait} meta={meta} date={e.startsAt ? dateParts(e.startsAt) : undefined} />
       )}
     </div>
   );

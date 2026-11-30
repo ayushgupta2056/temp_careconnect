@@ -5,7 +5,7 @@ import { EventArt } from "@/components/brand";
 import type { SiteContent } from "@/lib/content";
 import { formatINR } from "@/lib/money";
 import type { EventView } from "@/lib/services/events";
-import { cn, formatEventDate, formatEventTime } from "@/lib/utils";
+import { cn, dateParts, formatEventDate, formatEventTime } from "@/lib/utils";
 
 const GUJ = /[઀-૿]/;
 
@@ -36,7 +36,7 @@ function NextRunCard({ e }: { e: EventView }) {
       className="group relative flex items-stretch gap-4 overflow-hidden rounded-2xl border border-white/12 bg-white/[0.06] p-3 text-paper backdrop-blur-xl transition hover:border-volt/60 hover:bg-white/[0.1]"
     >
       <div className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-xl">
-        <EventArt title={e.title} accent={e.accent} seed={e.id} portrait />
+        <EventArt title={e.title} accent={e.accent} seed={e.id} portrait date={dateParts(e.startsAt)} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5">
         <p className="flex items-center gap-2 font-display text-sm tracking-[0.2em] text-paper/70">
