@@ -238,6 +238,20 @@ export const volunteerAssignments = pgTable(
   (t) => [unique("volunteer_event_uq").on(t.profileId, t.eventId)],
 );
 
+/** Named scanner PINs: one per volunteer per event, so check-ins are attributed to a person. */
+export const scannerPins = pgTable(
+  "scanner_pins",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    eventId: uuid("event_id").notNull().references(() => events.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    pinHash: text("pin_hash").notNull(),
+    active: boolean("active").notNull().default(true),
+    createdAt: createdAt(),
+  },
+  (t) => [index("scanner_pins_event_idx").on(t.eventId)],
+);
+
 export const siteContent = pgTable("site_content", {
   key: text("key").primaryKey(),
   value: jsonb("value").$type<unknown>().notNull(),

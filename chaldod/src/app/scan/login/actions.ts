@@ -44,7 +44,7 @@ export async function emailLoginAction(_prev: ScanLoginState, form: FormData): P
 const pinInput = z.object({
   eventId: z.uuid(),
   pin: z.string().trim().regex(/^\d{4,8}$/),
-  name: z.string().trim().min(1).max(40),
+  name: z.string().trim().max(40),
 });
 
 export async function pinLoginAction(_prev: ScanLoginState, form: FormData): Promise<ScanLoginState> {
@@ -52,18 +52,36 @@ export async function pinLoginAction(_prev: ScanLoginState, form: FormData): Pro
   const keep = { eventId: raw.eventId, name: raw.name };
   const rl = await limitByIp("scan-login", 10, 10 * 60_000);
   if (!rl.ok) return { error: `Too many attempts. Try again in ${Math.max(1, Math.ceil(rl.retryAfterS / 60))} min.`, ...keep };
-  if (!raw.name.trim()) return { error: "Add your name so the team knows who checked people in.", ...keep };
   const generic = { error: "That PIN didn't work for this event.", ...keep };
   const parsed = pinInput.safeParse(raw);
   if (!parsed.success) return generic;
 
   const events = await listPinEvents();
   const ev = events.find((e) => e.id === parsed.data.eventId);
-  const ok = await bcrypt.compare(parsed.data.pin, ev?.scannerPinHash ?? getDummyHash());
-  if (!ev || !ev.scannerPinHash || !ok) return generic;
-
-  await setSession({ sub: `pin:${ev.id}`, role: "volunteer", name: parsed.data.name, eventId: ev.id });
+  if (!ev) {
+    await bcrypt.compare(parsed.data.pin, getDummyHash());
+    return generic;
+  }
   const db = await getDb();
+
+  // 1) Personal (named) PINs: the PIN itself identifies the volunteer.
+  const named = await db
+    .select()
+    .from(s.scannerPins)
+    .where(and(eq(s.scannerPins.eventId, ev.id), eq(s.scannerPins.active, true)));
+  for (const np of named) {
+    if (await bcrypt.compare(parsed.data.pin, np.pinHash)) {
+      await setSession({ sub: `pin:${ev.id}:${np.id}`, role: "volunteer", name: np.name, eventId: ev.id });
+      await audit(db, { entity: "event", entityId: ev.id, action: "scan_pin_login", actor: `pin:${np.name}` });
+      redirect("/scan");
+    }
+  }
+
+  // 2) Legacy shared event PIN: needs a typed name for attribution.
+  const ok = await bcrypt.compare(parsed.data.pin, ev.scannerPinHash ?? getDummyHash());
+  if (!ev.scannerPinHash || !ok) return generic;
+  if (!parsed.data.name) return { error: "This is a shared PIN: add your name so check-ins show who did them.", ...keep };
+  await setSession({ sub: `pin:${ev.id}`, role: "volunteer", name: parsed.data.name, eventId: ev.id });
   await audit(db, { entity: "event", entityId: ev.id, action: "scan_pin_login", actor: `pin:${parsed.data.name}` });
   redirect("/scan");
 }

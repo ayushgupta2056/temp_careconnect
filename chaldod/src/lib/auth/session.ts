@@ -26,7 +26,13 @@ export async function getSession(): Promise<SessionPayload | null> {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   const session = await verifySession(token, env.sessionSecret);
   if (!session) return null;
-  if (session.sub.startsWith("pin:")) return session;
+  if (session.sub.startsWith("pin:")) {
+    const pinId = session.sub.split(":")[2];
+    if (!pinId) return session; // shared event PIN
+    const db = await getDb();
+    const [np] = await db.select({ id: s.scannerPins.id }).from(s.scannerPins).where(and(eq(s.scannerPins.id, pinId), eq(s.scannerPins.active, true)));
+    return np ? session : null; // revoked PIN → signed out
+  }
   const db = await getDb();
   const [p] = await db
     .select({ id: s.profiles.id, role: s.profiles.role })

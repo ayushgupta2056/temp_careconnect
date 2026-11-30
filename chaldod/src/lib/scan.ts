@@ -52,7 +52,7 @@ export async function listPinEvents() {
   return db
     .select({ id: s.events.id, title: s.events.title, startsAt: s.events.startsAt, venueName: s.events.venueName, status: s.events.status, scannerPinHash: s.events.scannerPinHash })
     .from(s.events)
-    .where(and(inArray(s.events.status, ["published", "closed"]), isNotNull(s.events.scannerPinHash), gte(s.events.startsAt, new Date(Date.now() - 2 * DAY))))
+    .where(and(inArray(s.events.status, ["published", "closed"]), or(isNotNull(s.events.scannerPinHash), sql`exists (select 1 from scanner_pins sp where sp.event_id = ${s.events.id} and sp.active)`), gte(s.events.startsAt, new Date(Date.now() - 2 * DAY))))
     .orderBy(asc(s.events.startsAt));
 }
 

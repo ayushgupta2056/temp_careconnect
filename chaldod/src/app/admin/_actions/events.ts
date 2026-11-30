@@ -357,6 +357,42 @@ export async function setScannerPin(eventId: string, pin: string | null): Promis
   return { ok: true, message: hash ? "Scanner PIN set" : "Scanner PIN cleared" };
 }
 
+const namedPinInput = z.object({
+  eventId: uuid,
+  name: z.string().trim().min(1, "Add the volunteer's name").max(40),
+  pin: z.string().regex(/^\d{4,8}$/, "PIN must be 4–8 digits"),
+});
+
+/** Personal scanner PIN: the PIN identifies the volunteer, so check-ins carry their name. */
+export async function createNamedPin(eventId: string, name: string, pin: string): Promise<ActionResult> {
+  const session = await requireRole("admin");
+  const p = namedPinInput.safeParse({ eventId, name, pin });
+  if (!p.success) return { ok: false, error: p.error.issues[0]?.message ?? "Invalid PIN", fieldErrors: zodFieldErrors(p.error) };
+  const db = await getDb();
+  const [ev] = await db.select({ id: s.events.id, shared: s.events.scannerPinHash }).from(s.events).where(eq(s.events.id, eventId));
+  if (!ev) return { ok: false, error: "Event not found." };
+  // A PIN must map to exactly one person for this event.
+  const existing = await db.select().from(s.scannerPins).where(and(eq(s.scannerPins.eventId, eventId), eq(s.scannerPins.active, true)));
+  for (const e of existing) if (await bcrypt.compare(p.data.pin, e.pinHash)) return { ok: false, error: `That PIN is already used by ${e.name}. Pick another.`, fieldErrors: { pin: "Already in use" } };
+  if (ev.shared && (await bcrypt.compare(p.data.pin, ev.shared))) return { ok: false, error: "That PIN is the shared event PIN. Pick another.", fieldErrors: { pin: "Already in use" } };
+  if (existing.some((e) => e.name.toLowerCase() === p.data.name.toLowerCase())) return { ok: false, error: `${p.data.name} already has a PIN for this event. Revoke it first to issue a new one.`, fieldErrors: { name: "Already has a PIN" } };
+  await db.insert(s.scannerPins).values({ eventId, name: p.data.name, pinHash: await bcrypt.hash(p.data.pin, 10) });
+  await audit(db, { entity: "event", entityId: eventId, action: "scanner_named_pin_created", actor: actorOf(session), meta: { name: p.data.name } });
+  revalidatePath(`/admin/events/${eventId}`);
+  return { ok: true, message: `PIN created for ${p.data.name}` };
+}
+
+export async function revokeNamedPin(pinId: string): Promise<ActionResult> {
+  const session = await requireRole("admin");
+  if (!uuid.safeParse(pinId).success) return { ok: false, error: "Invalid PIN." };
+  const db = await getDb();
+  const [row] = await db.update(s.scannerPins).set({ active: false }).where(eq(s.scannerPins.id, pinId)).returning({ eventId: s.scannerPins.eventId, name: s.scannerPins.name });
+  if (!row) return { ok: false, error: "PIN not found." };
+  await audit(db, { entity: "event", entityId: row.eventId, action: "scanner_named_pin_revoked", actor: actorOf(session), meta: { name: row.name } });
+  revalidatePath(`/admin/events/${row.eventId}`);
+  return { ok: true, message: `${row.name}'s PIN revoked` };
+}
+
 export async function setEventVolunteers(eventId: string, profileIds: string[]): Promise<ActionResult> {
   const session = await requireRole("admin");
   const p = z.object({ eventId: uuid, profileIds: z.array(uuid).max(500) }).safeParse({ eventId, profileIds });

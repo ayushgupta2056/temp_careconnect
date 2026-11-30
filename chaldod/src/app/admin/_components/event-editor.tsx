@@ -23,6 +23,7 @@ export function EventEditor(props: {
   volunteers: { id: string; name: string; email: string; active: boolean }[];
   assigned: string[];
   pinSet: boolean;
+  namedPins: { id: string; name: string; createdAt: string }[];
 }) {
   const [tab, setTab] = useState<Tab>(TABS.includes(props.initialTab as Tab) ? (props.initialTab as Tab) : "details");
   const onChange = (v: string) => {
@@ -49,7 +50,7 @@ export function EventEditor(props: {
         <FormBuilder eventId={props.eventId} currentVersion={props.formVersion} versions={props.versions} categories={props.categories.filter((c) => c.active)} />
       </TabsContent>
       <TabsContent value="volunteers">
-        <EventVolunteers eventId={props.eventId} volunteers={props.volunteers} assigned={props.assigned} pinSet={props.pinSet} />
+        <EventVolunteers eventId={props.eventId} volunteers={props.volunteers} assigned={props.assigned} pinSet={props.pinSet} namedPins={props.namedPins} />
       </TabsContent>
     </Tabs>
   );

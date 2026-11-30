@@ -56,7 +56,7 @@ function PinForm({ events }: { events: PinEventOption[] }) {
           ))}
         </Select>
       </Field>
-      <Field id="pin-code" label="Event PIN" required help="4–8 digits, from the run lead.">
+      <Field id="pin-code" label="Your PIN" required help="4–8 digits, from the run lead.">
         <Input
           id="pin-code"
           name="pin"
@@ -71,8 +71,8 @@ function PinForm({ events }: { events: PinEventOption[] }) {
           aria-describedby={state.error ? "pin-form-error" : "pin-code-help"}
         />
       </Field>
-      <Field id="pin-name" label="Your name" required help="Shown on check-ins you make.">
-        <Input id="pin-name" name="name" autoComplete="given-name" maxLength={40} required defaultValue={state.name} aria-describedby="pin-name-help" />
+      <Field id="pin-name" label="Your name" help="Only needed for a shared event PIN. Personal PINs already know who you are.">
+        <Input id="pin-name" name="name" autoComplete="given-name" maxLength={40} defaultValue={state.name} aria-describedby="pin-name-help" />
       </Field>
       <FormError id="pin-form-error" msg={state.error} />
       <Button type="submit" size="lg" loading={pending} className="w-full">

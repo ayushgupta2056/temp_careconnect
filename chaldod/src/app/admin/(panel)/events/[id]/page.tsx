@@ -10,6 +10,8 @@ import { PageHeader } from "../../../_components/page-header";
 import { EventEditor } from "../../../_components/event-editor";
 import { StatusPill } from "../../../_components/status";
 import { eventToForm, getAdminEvent } from "../../../_lib/events";
+import { and, asc, eq } from "drizzle-orm";
+import { getDb, schema as s } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Edit event" };
@@ -22,6 +24,8 @@ export default async function EditEventPage({ params, searchParams }: { params: 
   const data = await getAdminEvent(id);
   if (!data) notFound();
   const e = data.event;
+  const db = await getDb();
+  const namedPins = (await db.select({ id: s.scannerPins.id, name: s.scannerPins.name, createdAt: s.scannerPins.createdAt }).from(s.scannerPins).where(and(eq(s.scannerPins.eventId, e.id), eq(s.scannerPins.active, true))).orderBy(asc(s.scannerPins.createdAt))).map((p) => ({ ...p, createdAt: p.createdAt.toISOString() }));
   return (
     <>
       <PageHeader
@@ -50,6 +54,7 @@ export default async function EditEventPage({ params, searchParams }: { params: 
         volunteers={data.volunteers}
         assigned={data.assigned}
         pinSet={!!e.scannerPinHash}
+        namedPins={namedPins}
       />
     </>
   );
