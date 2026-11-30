@@ -29,9 +29,9 @@ export const env = {
   get sessionSecret() { return secret("SESSION_SECRET", "dev-session-secret-change-me-please"); },
   get qrSecret() { return secret("QR_SECRET", "dev-qr-secret-change-me-please!!"); },
   get ticketSecret() { return secret("TICKET_SECRET", "dev-ticket-secret-change-me-please"); },
-  get cronSecret() { return process.env.CRON_SECRET ?? "dev-cron-secret"; },
+  get cronSecret() { return process.env.CRON_SECRET || "dev-cron-secret"; },
 
-  paymentProvider: (process.env.PAYMENT_PROVIDER ?? "mock") as "mock" | "razorpay",
+  paymentProvider: (process.env.PAYMENT_PROVIDER || "mock") as "mock" | "razorpay",
   razorpay: {
     keyId: process.env.RAZORPAY_KEY_ID ?? "",
     keySecret: process.env.RAZORPAY_KEY_SECRET ?? "",
@@ -43,17 +43,17 @@ export const env = {
     get webhookSecret() { return secret("MOCK_WEBHOOK_SECRET", "dev-mock-webhook-secret-123456"); },
   },
 
-  emailProvider: (process.env.EMAIL_PROVIDER ?? "outbox") as "outbox" | "resend",
+  emailProvider: (process.env.EMAIL_PROVIDER || "outbox") as "outbox" | "resend",
   resendApiKey: process.env.RESEND_API_KEY ?? "",
-  emailFrom: process.env.EMAIL_FROM ?? "Chal Dod <tickets@chaldod.example>",
-  supportEmail: process.env.SUPPORT_EMAIL ?? "hello@chaldod.example",
+  emailFrom: process.env.EMAIL_FROM || "Chal Dod <tickets@chaldod.example>",
+  supportEmail: process.env.SUPPORT_EMAIL || "hello@chaldod.example",
 
-  storageProvider: (process.env.STORAGE_PROVIDER ?? "local") as "local" | "supabase",
+  storageProvider: (process.env.STORAGE_PROVIDER || "local") as "local" | "supabase",
   uploadDir: process.env.UPLOAD_DIR ?? ".data/uploads",
   supabase: {
     url: process.env.SUPABASE_URL ?? "",
     serviceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY ?? "",
-    bucket: process.env.SUPABASE_BUCKET ?? "media",
+    bucket: process.env.SUPABASE_BUCKET || "media",
   },
 
   bootstrapAdmin: {
