@@ -21,7 +21,7 @@ function secret(name: string, devFallback: string): string {
 
 export const env = {
   isProd,
-  appUrl: (process.env.APP_URL ?? process.env.RENDER_EXTERNAL_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  appUrl: (process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || "http://localhost:3000").replace(/\/$/, ""),
 
   databaseUrl: process.env.DATABASE_URL || undefined,
   pgliteDir: process.env.PGLITE_DIR ?? ".data/pglite",

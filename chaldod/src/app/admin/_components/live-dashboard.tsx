@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, ArrowRight, Clock, IndianRupee, Receipt, Ticket, Users, Wallet } from "lucide-react";
 import { formatINR } from "@/lib/money";
@@ -18,6 +19,7 @@ function useLiveStats(initial: DashboardStats) {
   const [now, setNow] = useState(() => Date.now());
   const [state, setState] = useState<"live" | "paused" | "error">("live");
   const inflight = useRef(false);
+  const router = useRouter();
 
   useEffect(() => {
     let timer: ReturnType<typeof setInterval> | null = null;
@@ -27,7 +29,7 @@ function useLiveStats(initial: DashboardStats) {
       try {
         const res = await fetch("/api/admin/stats", { cache: "no-store" });
         if (res.status === 401 || res.status === 403) {
-          window.location.href = "/admin/login?next=/admin";
+          router.push("/admin/login?next=/admin");
           return;
         }
         if (!res.ok) throw new Error(String(res.status));
@@ -66,7 +68,7 @@ function useLiveStats(initial: DashboardStats) {
       clearInterval(clock);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, []);
+  }, [router]);
 
   return { stats, updatedAgo: Math.max(0, Math.round((now - updatedAt) / 1000)), state, now };
 }
@@ -75,7 +77,7 @@ function LivePill({ state, ago }: { state: "live" | "paused" | "error"; ago: num
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border-2 border-ink px-3 py-1 text-sm font-bold text-ink",
+        "inline-flex items-center gap-2 rounded-md border border-ink/20 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-ink",
         state === "live" ? "bg-success-bg" : state === "paused" ? "bg-paper" : "bg-danger-bg",
       )}
       aria-live="off"
@@ -112,7 +114,7 @@ function Meter({ sold, held, capacity, label }: { sold: number; held: number; ca
       aria-valuemax={capacity}
       aria-valuenow={sold}
       aria-valuetext={`${sold} of ${capacity} sold${held ? `, ${held} on hold` : ""}`}
-      className="flex h-3 w-full overflow-hidden rounded-full border-2 border-border bg-muted"
+      className="flex h-3 w-full overflow-hidden rounded-sm bg-muted"
     >
       <div className="h-full bg-volt" style={{ width: `${pct}%` }} />
       {heldPct > 0 && <div className="h-full bg-[repeating-linear-gradient(45deg,var(--warning-bg)_0_4px,transparent_4px_8px)]" style={{ width: `${heldPct}%` }} />}
@@ -148,7 +150,7 @@ export function LiveDashboard({ initial }: { initial: DashboardStats }) {
           <ul className="flex flex-col gap-2">
             {stats.review.map((r) => (
               <li key={r.code}>
-                <Link href={`/admin/bookings/${r.code}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border-2 border-ink bg-paper px-3 py-2 text-sm hover:-translate-y-px">
+                <Link href={`/admin/bookings/${r.code}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border-2 border-ink bg-paper px-3 py-2 text-sm hover:-translate-y-px">
                   <span className="font-mono font-bold">{r.code}</span>
                   <span className="font-semibold">{r.lead}</span>
                   <span className="text-ink/70">{r.event}</span>

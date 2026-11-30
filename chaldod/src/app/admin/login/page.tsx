@@ -20,7 +20,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
       </div>
       <div className="w-full max-w-md">
         <div className="mb-6 flex items-center gap-3">
-          <span aria-hidden className="grid size-12 place-items-center rounded-full border-[3px] border-ink bg-volt font-display text-2xl text-ink">CD</span>
+          <span aria-hidden className="grid size-12 place-items-center rounded-full border-2 border-ink bg-volt font-display text-2xl text-ink">CD</span>
           <div>
             <p className="font-display text-3xl leading-none">CHAL DOD</p>
             <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Admin panel</p>

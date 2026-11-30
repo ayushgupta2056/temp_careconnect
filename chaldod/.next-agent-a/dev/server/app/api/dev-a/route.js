@@ -1,0 +1,13 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/dev-a/route.js")
+R.c("server/chunks/_1vmiamre9xn_l._.js")
+R.c("server/chunks/[root-of-the-server]__20nnba9l6g-4q._.js")
+R.c("server/chunks/node_modules_next_1crccuidmo15r._.js")
+R.c("server/chunks/node_modules_drizzle-orm_0w6s6c481tdhh._.js")
+R.c("server/chunks/node_modules_postgres_src_0f336p5gm7jof._.js")
+R.c("server/chunks/node_modules_zod_v4_classic_0omr7gynan_57._.js")
+R.c("server/chunks/node_modules_zod_v4_core_0yfsh0dphquad._.js")
+R.c("server/chunks/node_modules_zod_v4_locales_0on3-qho2_wkm._.js")
+R.c("server/chunks/[externals]_@electric-sql_pglite_16kt5u1ev_v-g._.js")
+R.c("server/chunks/_next-internal_server_app_api_dev-a_route_actions_07pd3foaayn3c.js")
+R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/dev-a/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/dev-a/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

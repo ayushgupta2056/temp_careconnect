@@ -15,7 +15,6 @@ export const metadata: Metadata = { title: "Events" };
 export default async function AdminEventsPage() {
   await requirePageRole("admin");
   const events = await listAdminEvents();
-  const now = Date.now();
   return (
     <>
       <PageHeader title="Events">
@@ -41,7 +40,7 @@ export default async function AdminEventsPage() {
             <tbody className="divide-y-2 divide-border/15">
               {events.map((e) => {
                 const pct = e.capacity ? Math.min(100, (e.seatsSold / e.capacity) * 100) : 0;
-                const past = e.startsAt.getTime() < now;
+                const past = isPast(e.startsAt);
                 return (
                   <tr key={e.id} className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-2 p-4 md:table-row md:p-0">
                     <td className="col-span-2 md:px-4 md:py-3">
@@ -59,7 +58,7 @@ export default async function AdminEventsPage() {
                     <td className="md:px-4 md:py-3">
                       <div className="flex items-center gap-2">
                         <span className="tabular-nums font-semibold">{e.seatsSold}/{e.capacity}</span>
-                        <span aria-hidden className="hidden h-2.5 w-20 overflow-hidden rounded-full border-2 border-border bg-muted sm:block">
+                        <span aria-hidden className="hidden h-2.5 w-20 overflow-hidden rounded-sm bg-muted sm:block">
                           <span className="block h-full bg-volt" style={{ width: `${pct}%` }} />
                         </span>
                       </div>
@@ -87,6 +86,10 @@ export default async function AdminEventsPage() {
       )}
     </>
   );
+}
+
+function isPast(d: Date) {
+  return d.getTime() < Date.now();
 }
 
 function QuickLink({ href, label, children, plain, external }: { href: string; label: string; children: React.ReactNode; plain?: boolean; external?: boolean }) {

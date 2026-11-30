@@ -21,7 +21,7 @@ export type ConfirmationEmailProps = {
 
 const INK = "#0A0A0A";
 const BONE = "#F4F1EA";
-const BLUE = "#2348C9";
+const LIME = "#D4FF3A";
 const MUTED = "#5E5A52";
 const RULE = "#D9D3C5";
 const display = "'Bebas Neue', Impact, 'Arial Narrow Bold', 'Helvetica Neue', Arial, sans-serif";
@@ -65,7 +65,7 @@ export function ConfirmationEmail(p: ConfirmationEmailProps) {
             </Text>
           </Section>
 
-          <Section style={{ backgroundColor: BLUE, height: "8px", lineHeight: "8px", fontSize: "1px" }}>&nbsp;</Section>
+          <Section style={{ backgroundColor: LIME, height: "8px", lineHeight: "8px", fontSize: "1px" }}>&nbsp;</Section>
 
           {/* Ticket body */}
           <Section style={{ backgroundColor: "#FFFFFF", border: `1px solid ${RULE}`, borderTop: "none", padding: "28px" }}>
@@ -112,7 +112,7 @@ export function ConfirmationEmail(p: ConfirmationEmailProps) {
             <Section style={{ textAlign: "center" as const, padding: "22px 0 6px" }}>
               <Button
                 href={p.ticketUrl}
-                style={{ backgroundColor: BLUE, color: "#FFFFFF", borderRadius: "4px", padding: "15px 30px", fontFamily: display, fontSize: "22px", letterSpacing: "2px", fontWeight: 700, textDecoration: "none" }}
+                style={{ backgroundColor: LIME, color: INK, border: `2px solid ${INK}`, borderRadius: "4px", padding: "15px 30px", fontFamily: display, fontSize: "22px", letterSpacing: "2px", fontWeight: 700, textDecoration: "none" }}
               >
                 VIEW MY TICKET
               </Button>

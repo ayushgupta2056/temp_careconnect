@@ -53,7 +53,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex items-center gap-3 rounded-xl border-2 px-3 py-2 text-[15px] font-semibold transition",
+                "flex items-center gap-3 rounded-lg border-2 px-3 py-2 text-[15px] font-semibold transition",
                 active ? "border-ink bg-volt text-ink shadow-brutal-sm" : "border-transparent hover:border-border hover:bg-card",
               )}
             >
@@ -70,7 +70,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 function Wordmark() {
   return (
     <Link href="/admin" className="flex items-center gap-2" aria-label="Chal Dod admin home">
-      <span aria-hidden className="grid size-9 place-items-center rounded-full border-[3px] border-ink bg-volt font-display text-lg text-ink">CD</span>
+      <span aria-hidden className="grid size-9 place-items-center rounded-full border-2 border-ink bg-volt font-display text-lg text-ink">CD</span>
       <span className="leading-none">
         <span className="block font-display text-2xl">CHAL DOD</span>
         <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Admin</span>
@@ -92,13 +92,13 @@ function Footer({ name }: { name: string }) {
           href="/"
           target="_blank"
           rel="noreferrer"
-          className="press flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border-[3px] border-border bg-card px-3 text-sm font-bold shadow-brutal-sm"
+          className="press flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border-2 border-border bg-card px-3 text-sm font-bold shadow-brutal-sm"
         >
           View site <ExternalLink aria-hidden className="size-4" />
         </a>
       </div>
       <form action="/admin/logout" method="post">
-        <button type="submit" className="flex w-full items-center gap-2 rounded-xl border-2 border-transparent px-3 py-2 text-sm font-semibold hover:border-border hover:bg-card">
+        <button type="submit" className="flex w-full items-center gap-2 rounded-lg border-2 border-transparent px-3 py-2 text-sm font-semibold hover:border-border hover:bg-card">
           <LogOut aria-hidden className="size-4" /> Log out
         </button>
       </form>
@@ -126,7 +126,7 @@ export function AdminShell({ name, banner, children }: { name: string; banner?: 
           <ThemeToggle />
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger
-              className="press grid size-11 place-items-center rounded-xl border-[3px] border-ink bg-volt text-ink shadow-brutal-sm"
+              className="press grid size-11 place-items-center rounded-lg border-2 border-ink bg-volt text-ink shadow-brutal-sm"
               aria-label="Open admin menu"
             >
               <Menu className="size-5" aria-hidden />

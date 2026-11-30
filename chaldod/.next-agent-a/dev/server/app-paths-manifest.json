@@ -1,0 +1,4 @@
+{
+  "/admin/login/page": "app/admin/login/page.js",
+  "/api/dev-a/route": "app/api/dev-a/route.js"
+}

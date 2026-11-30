@@ -643,10 +643,12 @@ function ValidScreen({
                   />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-xl font-bold">{a.fullName}</span>
-                    <span className="block text-sm font-semibold text-ink/75">
-                      {a.categoryName}
-                      {done ? ` · in at ${istTime(a.checkedInAt!)}${a.checkedInBy ? ` by ${a.checkedInBy}` : ""}` : ""}
-                    </span>
+                    {done && (
+                      <span className="block text-sm font-semibold text-ink/75">
+                        In at {istTime(a.checkedInAt!)}
+                        {a.checkedInBy ? ` by ${a.checkedInBy}` : ""}
+                      </span>
+                    )}
                   </span>
                   <span className="shrink-0 rounded-sm border-2 border-ink bg-sky px-2.5 py-0.5 font-display text-lg">{a.categoryName}</span>
                 </label>

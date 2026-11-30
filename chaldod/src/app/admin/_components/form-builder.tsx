@@ -78,7 +78,7 @@ function FieldRow({
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={cn("rounded-xl border-[3px] border-border bg-card", isDragging && "relative z-10 shadow-brutal-lg", f.hidden && "border-dashed opacity-75", error && "border-danger")}
+      className={cn("rounded-lg border-2 border-border bg-card", isDragging && "relative z-10 shadow-brutal-lg", f.hidden && "border-dashed opacity-75", error && "border-danger")}
     >
       <div className="flex items-center gap-2 p-2">
         <button
@@ -143,7 +143,7 @@ function FieldRow({
             {f.builtin ? (
               <div>
                 <Label>Key</Label>
-                <p className="flex h-11 items-center rounded-xl border-2 border-dashed border-border px-3 font-mono text-sm">{f.key}</p>
+                <p className="flex h-11 items-center rounded-lg border-2 border-dashed border-border px-3 font-mono text-sm">{f.key}</p>
               </div>
             ) : (
               <Field id={`${idp}-key`} label="Key" required help="Used in CSV exports. Auto-generated from the label.">
@@ -294,7 +294,7 @@ function Preview({ fields, categories }: { fields: FormField[]; categories: { id
               ) : f.type === "radio" ? (
                 <div role="radiogroup" id={id} aria-label={f.label} className="flex flex-wrap gap-2">
                   {opts.map((o) => (
-                    <label key={o} className="flex items-center gap-2 rounded-xl border-2 border-border bg-card px-3 py-2 text-sm font-semibold">
+                    <label key={o} className="flex items-center gap-2 rounded-lg border-2 border-border bg-card px-3 py-2 text-sm font-semibold">
                       <input type="radio" name={id} className="accent-[var(--volt)]" /> {o}
                     </label>
                   ))}
@@ -374,7 +374,7 @@ export function FormBuilder({
 
   function loadVersion(v: FormVersion) {
     if (dirty && !confirm("Discard your unsaved changes and load this version?")) return;
-    setItems(toItems(v.fields, `v${v.version}-${Date.now().toString(36)}-`));
+    setItems(toItems(v.fields, `v${v.version}-${++uidSeq}-`));
     setErrors({});
     toast.message(`Loaded version ${v.version} into the editor. Save to make it live as a new version.`);
   }
@@ -412,7 +412,7 @@ export function FormBuilder({
           {!saving && <Save aria-hidden />} Save as v{Math.max(0, ...versions.map((v) => v.version)) + 1}
         </Button>
       </div>
-      {errors._ && <p role="alert" className="rounded-xl border-2 border-border bg-danger-bg px-3 py-2 text-sm font-semibold text-ink">{errors._}</p>}
+      {errors._ && <p role="alert" className="rounded-lg border-2 border-border bg-danger-bg px-3 py-2 text-sm font-semibold text-ink">{errors._}</p>}
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <div className="flex min-w-0 flex-col gap-3">
@@ -437,7 +437,7 @@ export function FormBuilder({
             </SortableContext>
           </DndContext>
 
-          <div className="flex flex-wrap items-end gap-2 rounded-xl border-[3px] border-dashed border-border p-3">
+          <div className="flex flex-wrap items-end gap-2 rounded-lg border-2 border-dashed border-border p-3">
             <Field id="fb-newtype" label="New field type" className="min-w-48 flex-1">
               <Select id="fb-newtype" value={newType} onChange={(e) => setNewType(e.target.value as FieldType)} className="h-11">
                 {FIELD_TYPES.map((t) => (
@@ -457,7 +457,7 @@ export function FormBuilder({
                 <li key={v.version} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
                   <span className="flex flex-wrap items-center gap-2">
                     <strong className="font-display text-xl">v{v.version}</strong>
-                    {v.version === currentVersion && <span className="rounded-full border-2 border-ink bg-volt px-2 text-xs font-bold text-ink">LIVE</span>}
+                    {v.version === currentVersion && <span className="rounded-md bg-volt px-1.5 py-0.5 text-xs font-bold tracking-wide text-ink">LIVE</span>}
                     <span className="text-muted-foreground">{formatDateTime(v.createdAt)} · {v.fields.length} fields · {v.bookings} booking{v.bookings === 1 ? "" : "s"}</span>
                   </span>
                   <button type="button" onClick={() => loadVersion(v)} className="inline-flex items-center gap-1 rounded-lg border-2 border-border px-2 py-1 font-semibold hover:bg-muted">
@@ -473,7 +473,7 @@ export function FormBuilder({
           <div className="brutal bg-background p-4 sm:p-5">
             <div className="mb-4 flex items-center justify-between gap-2">
               <h3 className="text-3xl">Preview</h3>
-              <span className="rounded-full border-2 border-ink bg-bubble px-2.5 py-0.5 font-display text-base text-ink">Runner 1</span>
+              <span className="rounded-md border border-border px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">Runner 1</span>
             </div>
             <Preview fields={fields} categories={categories} />
             <p className="mt-4 border-t-2 border-border/20 pt-3 text-xs text-muted-foreground">The lead runner is also asked for email + phone. Hidden fields aren&apos;t shown.</p>

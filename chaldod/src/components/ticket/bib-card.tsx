@@ -75,7 +75,7 @@ export function BibCard(p: BibCardProps) {
       </div>
 
       <div className="flex items-center justify-between gap-2 border-t-2 border-dashed border-border px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground sm:px-8">
-        <span>One QR checks in your whole group</span>
+        <span>One QR · whole group</span>
         <span>@chal.dod</span>
       </div>
     </article>

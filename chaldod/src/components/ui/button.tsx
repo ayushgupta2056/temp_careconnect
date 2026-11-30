@@ -4,25 +4,25 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "press inline-flex items-center justify-center gap-2 whitespace-nowrap font-display tracking-[0.06em] border-2 border-ink shadow-brutal rounded-md text-ink select-none disabled:opacity-50 disabled:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
+  "press inline-flex items-center justify-center gap-2 whitespace-nowrap font-display tracking-[0.08em] border border-transparent rounded-full text-ink select-none disabled:opacity-50 disabled:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-volt",
+        primary: "bg-volt hover:bg-[#c4f01f]",
         flare: "bg-flare",
         bubble: "bg-bubble",
         sky: "bg-sky",
-        ink: "bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper",
+        ink: "bg-ink text-paper dark:bg-paper dark:text-ink",
         brand: "bg-brand text-white border-brand",
-        outline: "bg-transparent text-foreground border-current shadow-none",
-        paper: "bg-card text-card-foreground border-border",
+        outline: "bg-transparent text-foreground border-foreground/30 hover:border-foreground",
+        paper: "bg-transparent text-foreground border-foreground/25 hover:border-foreground hover:bg-foreground/5",
         ghost: "border-transparent shadow-none bg-transparent text-foreground hover:bg-muted hover:shadow-none hover:translate-x-0 hover:translate-y-0",
         danger: "bg-danger-bg",
       },
       size: {
-        sm: "h-10 px-3 text-lg",
-        md: "h-12 px-5 text-xl",
-        lg: "h-14 px-7 text-2xl",
+        sm: "h-10 px-4 text-lg",
+        md: "h-12 px-6 text-xl",
+        lg: "h-14 px-8 text-2xl",
         icon: "h-11 w-11 p-0 text-lg",
       },
     },

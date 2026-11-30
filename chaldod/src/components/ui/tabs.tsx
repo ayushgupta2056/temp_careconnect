@@ -13,7 +13,7 @@ export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof
   return (
     <T.Trigger
       className={cn(
-        "inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border-[3px] border-border bg-card px-4 font-display text-xl tracking-wide text-card-foreground shadow-brutal-sm transition",
+        "inline-flex h-11 shrink-0 items-center gap-2 rounded-lg border-2 border-border bg-card px-4 font-display text-xl tracking-wide text-card-foreground shadow-brutal-sm transition",
         "hover:-translate-y-px data-[state=active]:border-ink data-[state=active]:bg-volt data-[state=active]:text-ink [&_svg]:size-4",
         className,
       )}

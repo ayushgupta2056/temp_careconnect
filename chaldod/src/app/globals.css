@@ -14,7 +14,7 @@
   --ink: #0a0a0a;
   --paper: #f4f1ea;
   --brand: #1860ac; /* logo blue */
-  --volt: #5b8cff; /* electric blue fill (primary) */
+  --volt: #d4ff3a; /* electric lime: the ONE accent (ink text on it, 17:1) */
   --flare: #ff4a1c; /* signal red-orange: urgency only */
   --bubble: #e6e0d3; /* bone */
   --sky: #c9d9f5; /* ice */
@@ -40,17 +40,17 @@
 }
 
 [data-theme="dark"] {
-  --background: #0b0b0c;
+  --background: #070708;
   --foreground: #f4f1ea;
-  --card: #141416;
+  --card: #111113;
   --card-foreground: #f4f1ea;
-  --muted: #1d1d20;
-  --muted-foreground: #b3aea4;
-  --border: #3a3a3f;
+  --muted: #18181b;
+  --muted-foreground: #a8a39a;
+  --border: #2c2c31;
   --shadow: #000000;
   --success: #4ade80;
   --danger: #f87171;
-  --ring: #8fb0ff;
+  --ring: #d4ff3a;
 }
 
 @theme inline {
@@ -83,9 +83,9 @@
   --font-guj: "Anek Gujarati Variable", "Anek Gujarati", "Noto Sans Gujarati", sans-serif;
   --font-sans: "Source Sans 3 Variable", "Source Sans 3", system-ui, sans-serif;
 
-  --shadow-brutal-sm: 2px 2px 0 var(--shadow);
-  --shadow-brutal: 3px 3px 0 var(--shadow);
-  --shadow-brutal-lg: 6px 6px 0 var(--shadow);
+  --shadow-brutal-sm: 0 1px 2px rgb(0 0 0 / .06);
+  --shadow-brutal: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px -12px rgb(0 0 0 / .18);
+  --shadow-brutal-lg: 0 24px 60px -24px rgb(0 0 0 / .45);
 
   --animate-marquee: marquee 28s linear infinite;
   --animate-marquee-reverse: marquee 32s linear infinite reverse;
@@ -152,34 +152,35 @@
 
 @layer components {
   /* The signature card: thick outline + hard offset shadow */
+  /* Surfaces: hairline border, soft depth. (Class names kept for compatibility.) */
   .brutal {
-    border: 2px solid var(--border);
+    border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
     box-shadow: var(--shadow-brutal);
-    border-radius: 8px;
+    border-radius: 14px;
   }
   .brutal-sm {
-    border: 1.5px solid var(--border);
+    border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
     box-shadow: var(--shadow-brutal-sm);
-    border-radius: 6px;
+    border-radius: 10px;
   }
   [data-theme="dark"] .brutal, [data-theme="dark"] .brutal-sm { box-shadow: none; }
   /* Pressable: lifts on hover, squashes on press */
   .press {
-    transition: transform 160ms cubic-bezier(.2,.9,.3,1.4), box-shadow 160ms ease;
+    transition: transform 220ms cubic-bezier(.16,1,.3,1), background-color 200ms ease, color 200ms ease;
   }
   @media (hover: hover) {
-    .press:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--shadow); }
+    .press:hover { transform: translateY(-2px); }
   }
-  .press:active { transform: translate(2px, 2px) scale(.99); box-shadow: 0 0 0 var(--shadow); transition-duration: 60ms; }
+  .press:active { transform: scale(.97); transition-duration: 80ms; }
 
   /* Label tag (editorial, rectangular) */
   .sticker {
     display: inline-flex;
     align-items: center;
     gap: .4rem;
-    border: 1.5px solid var(--ink);
-    border-radius: 3px;
-    padding: .28rem .6rem .2rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: .32rem .75rem .24rem;
     font-family: var(--font-display);
     font-size: 1rem;
     line-height: 1;
@@ -223,6 +224,26 @@
       animation-range: entry 0% entry 55%;
     }
   }
+}
+
+/* Manifesto: words fill from dim to bright as they scroll through the viewport. */
+@keyframes word-fill {
+  from { color: color-mix(in oklab, var(--paper) 18%, transparent); }
+  to { color: var(--paper); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-fill > span {
+      animation: word-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 45%;
+    }
+    .scroll-fill > span.hl { animation-name: word-fill-hl; }
+  }
+}
+@keyframes word-fill-hl {
+  from { color: color-mix(in oklab, var(--volt) 20%, transparent); }
+  to { color: var(--volt); }
 }
 
 @media (prefers-reduced-motion: reduce) {

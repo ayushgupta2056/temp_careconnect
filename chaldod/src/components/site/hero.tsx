@@ -12,7 +12,7 @@ const GUJ = /[઀-૿]/;
 /** Each line rises out of a mask; delays stagger the reveal (CSS only, no JS needed). */
 function Line({ children, delay, className }: { children: React.ReactNode; delay: number; className?: string }) {
   return (
-    <span className="block overflow-hidden pb-[0.04em]">
+    <span className="block overflow-hidden">
       <span className={cn("block motion-safe:animate-[rise_1s_cubic-bezier(.16,1,.3,1)_both]", className)} style={{ animationDelay: `${delay}s` }}>
         {children}
       </span>
@@ -33,9 +33,9 @@ function NextRunCard({ e }: { e: EventView }) {
   return (
     <Link
       href={`/events/${e.slug}`}
-      className="group relative flex items-stretch gap-4 overflow-hidden rounded-lg border border-white/15 bg-white/[0.07] p-3 text-paper backdrop-blur-md transition hover:border-white/35 hover:bg-white/[0.12]"
+      className="group relative flex items-stretch gap-4 overflow-hidden rounded-2xl border border-white/12 bg-white/[0.06] p-3 text-paper backdrop-blur-xl transition hover:border-volt/60 hover:bg-white/[0.1]"
     >
-      <div className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-md">
+      <div className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-xl">
         <EventArt title={e.title} accent={e.accent} seed={e.id} portrait />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5">
@@ -54,7 +54,7 @@ function NextRunCard({ e }: { e: EventView }) {
       </div>
       <div className="flex shrink-0 flex-col items-end justify-between">
         <span className="font-display text-3xl leading-none">{e.fromPricePaise !== null ? formatINR(e.fromPricePaise) : ""}</span>
-        <span className="grid size-10 place-items-center rounded-full bg-paper text-ink transition group-hover:translate-x-0.5 group-hover:bg-volt" aria-hidden>
+        <span className="grid size-10 place-items-center rounded-full bg-volt text-ink transition duration-300 group-hover:rotate-[-45deg]" aria-hidden>
           <ArrowRight className="size-5" />
         </span>
       </div>
@@ -76,13 +76,12 @@ export function Hero({ content, upcoming }: { content: SiteContent; upcoming: Ev
       <div className="absolute inset-0 -z-10" aria-hidden>
         {img ? (
           <div className="absolute inset-0 will-change-transform motion-safe:animate-[kenburns_26s_ease-in-out_infinite_alternate]">
-            <Image src={img} alt="" fill priority sizes="100vw" quality={70} className="object-cover object-center grayscale contrast-[1.15] brightness-[.62]" />
+            <Image src={img} alt="" fill priority sizes="100vw" quality={70} className="object-cover object-[50%_35%] grayscale contrast-[1.2] brightness-[.55]" />
           </div>
         ) : (
           <div className="dot-grid absolute inset-0 opacity-30" />
         )}
-        <div className="absolute inset-0 bg-brand opacity-35 mix-blend-color" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070708] via-[#070708]/60 to-[#070708]/10" />
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/80 to-transparent" />
       </div>
       <div className="grain pointer-events-none absolute inset-0 -z-10" aria-hidden />
@@ -97,22 +96,22 @@ export function Hero({ content, upcoming }: { content: SiteContent; upcoming: Ev
           </FadeUp>
 
           <h1 id="hero-title" className="relative" aria-label={content.hero.headline}>
-            <Line delay={0.15} className="text-[clamp(6rem,36vw,15rem)] leading-[0.8] tracking-[-0.01em]">
+            <Line delay={0.15} className="pt-[0.04em] text-[clamp(5.5rem,31vw,15rem)] leading-[0.82] tracking-[-0.01em]">
               {first}
             </Line>
             {last && (
               <Line
                 delay={0.32}
                 className={cn(
-                  "-mt-[0.06em] leading-[0.95] text-volt",
-                  GUJ.test(last) ? "font-guj text-[clamp(5.2rem,31vw,13rem)] font-extrabold [font-stretch:75%]" : "text-[clamp(6rem,36vw,15rem)]",
+                  "text-volt",
+                  GUJ.test(last) ? "font-guj pb-[0.12em] pt-[0.18em] text-[clamp(4.6rem,25vw,11.5rem)] font-extrabold leading-[0.9] [font-stretch:80%]" : "text-[clamp(5.5rem,31vw,15rem)] leading-[0.82]",
                 )}
               >
                 {last}
               </Line>
             )}
             {/* Route line that draws itself through the wordmark */}
-            <svg viewBox="0 0 600 120" className="pointer-events-none absolute -bottom-2 left-0 w-[92%] max-w-xl text-paper" aria-hidden fill="none">
+            <svg viewBox="0 0 600 120" className="pointer-events-none absolute -bottom-6 left-0 w-[88%] max-w-xl text-paper/80" aria-hidden fill="none">
               <path
                 d="M4 96 C 90 40, 150 118, 240 70 S 400 20, 470 64 S 560 96, 596 30"
                 stroke="currentColor"
@@ -128,18 +127,22 @@ export function Hero({ content, upcoming }: { content: SiteContent; upcoming: Ev
           </h1>
 
           <FadeUp delay={0.55}>
-            <p className="mt-8 max-w-md text-lg leading-relaxed text-paper/85 md:text-xl">{content.hero.subheadline}</p>
+            <p className="mt-9 max-w-md text-[1.05rem] leading-relaxed text-paper/80 md:text-xl">{content.hero.subheadline}</p>
           </FadeUp>
 
-          <FadeUp delay={0.7} className="mt-7 flex flex-wrap gap-3">
+          <FadeUp delay={0.7} className="mt-7 flex items-center gap-3">
             <Link
               href={next?.bookable ? `/events/${next.slug}/book` : "#runs"}
-              className="press inline-flex h-14 items-center gap-2 rounded-md bg-volt px-6 font-display text-2xl tracking-[0.06em] text-ink"
+              className="group press inline-flex h-14 flex-1 items-center justify-between gap-3 rounded-full bg-volt pl-7 pr-2 font-display text-[1.6rem] tracking-[0.06em] text-ink sm:flex-none"
             >
-              {content.hero.ctaLabel} <ArrowRight className="size-5" aria-hidden />
+              {content.hero.ctaLabel}
+              <span className="grid size-10 place-items-center rounded-full bg-ink text-volt transition duration-300 group-hover:rotate-[-45deg]">
+                <ArrowRight className="size-5" aria-hidden />
+              </span>
             </Link>
-            <Link href="/my-booking" className="inline-flex h-14 items-center gap-2 rounded-md border border-white/30 px-5 font-display text-2xl tracking-[0.06em] text-paper transition hover:border-paper hover:bg-white/10">
-              <Ticket className="size-5" aria-hidden /> My booking
+            <Link href="/my-booking" aria-label="My booking" className="grid size-14 shrink-0 place-items-center rounded-full border border-white/25 text-paper transition hover:border-paper hover:bg-white/10 sm:w-auto sm:grid-flow-col sm:gap-2 sm:px-6 sm:font-display sm:text-[1.6rem] sm:tracking-[0.06em]">
+              <Ticket className="size-5" aria-hidden />
+              <span className="hidden sm:inline">My booking</span>
             </Link>
           </FadeUp>
         </div>

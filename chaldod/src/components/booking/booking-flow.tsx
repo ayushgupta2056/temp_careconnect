@@ -47,9 +47,9 @@ function Progress({ step }: { step: number }) {
             <li key={label} className="flex flex-1 items-center gap-2" aria-current={current ? "step" : undefined}>
               <span
                 className={cn(
-                  "grid size-9 shrink-0 place-items-center rounded-full border-[3px] border-border font-display text-lg transition",
-                  done && "border-ink bg-ink text-paper",
-                  current && "border-ink bg-volt text-ink shadow-brutal-sm",
+                  "grid size-9 shrink-0 place-items-center rounded-full border-2 border-foreground/20 font-display text-lg transition",
+                  done && "border-volt bg-volt text-ink",
+                  current && "border-volt bg-transparent text-volt [:root:not([data-theme=dark])_&]:bg-volt [:root:not([data-theme=dark])_&]:text-ink",
                   !done && !current && "bg-card text-muted-foreground",
                 )}
               >
@@ -57,7 +57,7 @@ function Progress({ step }: { step: number }) {
               </span>
               <span className={cn("hidden text-sm font-bold uppercase tracking-wide sm:block", !current && "text-muted-foreground")}>{label}</span>
               <span className="sr-only">{done ? "(completed)" : current ? "(current step)" : ""}</span>
-              {i < STEPS.length - 1 && <span aria-hidden className={cn("h-[3px] flex-1 rounded-full", done ? "bg-ink dark:bg-paper" : "bg-border/30")} />}
+              {i < STEPS.length - 1 && <span aria-hidden className={cn("h-0.5 flex-1 rounded-full", done ? "bg-volt" : "bg-foreground/15")} />}
             </li>
           );
         })}
@@ -85,7 +85,7 @@ function HoldTimer({ until, onExpire }: { until: string; onExpire: () => void })
   const s = Math.floor((left % 60000) / 1000);
   const low = left < 3 * 60_000;
   return (
-    <div className={cn("brutal-sm flex items-center gap-2 px-3 py-2 font-bold text-ink", low ? "bg-flare" : "bg-sky")} role="timer" aria-live="off">
+    <div className={cn("flex items-center gap-2 rounded-full px-4 py-2 font-bold text-ink", low ? "bg-flare" : "bg-volt")} role="timer" aria-live="off">
       <Timer className="size-5 shrink-0" aria-hidden />
       <span>Spots held for</span>
       <span className="font-display text-2xl tabular-nums leading-none">{m}:{String(s).padStart(2, "0")}</span>
@@ -111,7 +111,7 @@ function PriceSummary({ pricing }: { pricing: PriceBreakdown }) {
       {pricing.gatewayFeePaise > 0 && (
         <div className="flex justify-between gap-3"><dt>Payment gateway fee</dt><dd className="font-semibold tabular-nums">{formatINR(pricing.gatewayFeePaise)}</dd></div>
       )}
-      <div className="mt-2 flex items-end justify-between gap-3 border-t-[3px] border-dashed border-border pt-3">
+      <div className="mt-2 flex items-end justify-between gap-3 border-t border-dashed border-foreground/25 pt-3">
         <dt className="font-display text-3xl">Total</dt>
         <dd className="font-display text-5xl leading-none tabular-nums" data-testid="total">{formatINR(pricing.totalPaise)}</dd>
       </div>
@@ -154,8 +154,8 @@ function AttendeeField({
               <label
                 key={c.id}
                 className={cn(
-                  "press brutal-sm relative flex cursor-pointer flex-col items-start gap-0.5 bg-card px-3 py-2.5 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-ring",
-                  checked && "bg-volt text-ink",
+                  "relative flex cursor-pointer flex-col items-start gap-0.5 rounded-[14px] border border-foreground/15 bg-card px-3 py-2.5 transition active:scale-[.97] has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-ring",
+                  checked && "border-volt bg-volt text-ink",
                   disabled && "cursor-not-allowed opacity-45 hover:translate-0",
                 )}
               >
@@ -206,7 +206,7 @@ function AttendeeField({
           <legend className="mb-1.5 text-sm font-bold uppercase tracking-wide">{f.label}{f.required && <span className="text-danger" aria-hidden> *</span>}</legend>
           <div className="flex flex-wrap gap-2">
             {optionsFor(f).map((o) => (
-              <label key={o} className={cn("brutal-sm cursor-pointer bg-card px-3 py-2 font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-ring", str === o && "bg-volt text-ink")}>
+              <label key={o} className={cn("cursor-pointer rounded-full border border-foreground/15 bg-card px-4 py-2 font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-ring", str === o && "border-volt bg-volt text-ink")}>
                 <input type="radio" name={id} value={o} checked={str === o} onChange={() => onChange(o)} className="sr-only" />
                 {o}
               </label>
@@ -451,12 +451,12 @@ export function BookingFlow({ event, fields, retry }: { event: EventInfo; fields
         <div className="brutal bg-card p-6 md:p-8">
           <Header event={event} />
           {retry.reason === "failed" && (
-            <p role="alert" className="mt-5 flex items-start gap-2 rounded-xl border-[3px] border-ink bg-danger-bg p-4 font-semibold text-ink">
+            <p role="alert" className="mt-5 flex items-start gap-2 rounded-[14px] bg-danger-bg p-4 font-semibold text-ink">
               <AlertTriangle className="mt-0.5 size-5 shrink-0" aria-hidden /> Your payment didn&apos;t go through. No money was taken. {retry.canRetry ? "Your spots are still held, so you can try again." : ""}
             </p>
           )}
           {retry.reason === "cancelled" && retry.canRetry && (
-            <p className="mt-5 rounded-xl border-[3px] border-ink bg-sky p-4 font-semibold text-ink">Payment cancelled. Your spots are still held for a few more minutes.</p>
+            <p className="mt-5 rounded-[14px] bg-volt p-4 font-semibold text-ink">Payment cancelled. Your spots are still held for a few more minutes.</p>
           )}
           {retry.canRetry && !expired ? (
             <>
@@ -513,7 +513,7 @@ export function BookingFlow({ event, fields, retry }: { event: EventInfo; fields
                 <Button variant="paper" size="icon" className="size-16" onClick={() => setQuantity(qty - 1)} disabled={qty <= 1} aria-label="Remove a runner">
                   <Minus />
                 </Button>
-                <output aria-live="polite" aria-label={`${qty} runners`} className="min-w-24 text-center font-display text-[7rem] leading-none tabular-nums">
+                <output aria-live="polite" aria-label={`${qty} runners`} className="min-w-24 text-center font-display text-[7.5rem] leading-none tabular-nums text-volt [:root:not([data-theme=dark])_&]:text-foreground">
                   {qty}
                 </output>
                 <Button variant="primary" size="icon" className="size-16" onClick={() => setQuantity(qty + 1)} disabled={qty >= maxQty} aria-label="Add a runner">
@@ -527,7 +527,7 @@ export function BookingFlow({ event, fields, retry }: { event: EventInfo; fields
               )}
               <ul className="mt-8 grid gap-3 sm:grid-cols-3" aria-label="Availability">
                 {event.categories.map((c) => (
-                  <li key={c.id} className="brutal-sm flex items-center justify-between bg-background px-4 py-3">
+                  <li key={c.id} className="flex items-center justify-between rounded-[14px] border border-foreground/10 bg-background px-4 py-3">
                     <span className="font-display text-3xl">{c.name}</span>
                     <span className="text-right">
                       <span className="block font-bold">{formatINR(c.pricePaise)}</span>
@@ -551,7 +551,7 @@ export function BookingFlow({ event, fields, retry }: { event: EventInfo; fields
                   <fieldset key={i} className="brutal bg-card p-5 md:p-6">
                     <legend className="sr-only">Runner {i + 1}</legend>
                     <div className="mb-5 flex items-center justify-between gap-3">
-                      <Sticker tone={i === 0 ? "volt" : ["bubble", "sky", "flare"][i % 3] as "bubble"} tilt={-2} className="text-xl">
+                      <Sticker tone={i === 0 ? "volt" : "paper"} className="text-lg">
                         <Users className="size-4" /> Runner {i + 1}{i === 0 && " · Contact"}
                       </Sticker>
                       {i > 0 && (
@@ -605,7 +605,7 @@ export function BookingFlow({ event, fields, retry }: { event: EventInfo; fields
                 {booking && !expired && <HoldTimer until={booking.holdExpiresAt} onExpire={() => setExpired(true)} />}
               </div>
               {expired && (
-                <p role="alert" className="rounded-xl border-[3px] border-ink bg-flare p-4 font-semibold text-ink">
+                <p role="alert" className="rounded-[14px] bg-flare p-4 font-semibold text-ink">
                   Your 15-minute hold expired and the spots went back on sale. Tap Pay to try booking them again.
                 </p>
               )}
@@ -615,7 +615,7 @@ export function BookingFlow({ event, fields, retry }: { event: EventInfo; fields
                   {attendees.map((a, i) => (
                     <li key={i} className="flex items-center justify-between gap-3 py-2.5">
                       <span className="min-w-0 truncate font-semibold">{String(a.full_name ?? "")}{a.instagram ? <span className="ml-2 font-normal text-muted-foreground">@{String(a.instagram).replace(/^@/, "")}</span> : null}</span>
-                      <span className="shrink-0 rounded-lg border-2 border-border px-2 font-display text-xl">{event.categories.find((c) => c.id === a.run_category)?.name}</span>
+                      <span className="shrink-0 rounded-full bg-volt px-3 font-display text-xl text-ink">{event.categories.find((c) => c.id === a.run_category)?.name}</span>
                     </li>
                   ))}
                 </ul>
@@ -633,7 +633,7 @@ export function BookingFlow({ event, fields, retry }: { event: EventInfo; fields
                 </span>
               </label>
               {payError && (
-                <p role="alert" className="flex items-start gap-2 rounded-xl border-[3px] border-ink bg-danger-bg p-4 font-semibold text-ink">
+                <p role="alert" className="flex items-start gap-2 rounded-[14px] bg-danger-bg p-4 font-semibold text-ink">
                   <AlertTriangle className="mt-0.5 size-5 shrink-0" aria-hidden /> {payError}
                 </p>
               )}

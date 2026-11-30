@@ -32,7 +32,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
             <button
               type="button"
               onClick={() => setIndex(i)}
-              className="group relative block w-full overflow-hidden rounded-lg bg-card"
+              className="group relative block w-full overflow-hidden rounded-[14px] bg-card"
               aria-label={`Open photo: ${img.alt || img.caption || `photo ${i + 1}`}`}
             >
               <Image

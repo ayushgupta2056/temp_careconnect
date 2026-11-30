@@ -72,10 +72,10 @@ export function RouteDoodle({ className }: { className?: string }) {
 }
 
 const ART: Record<string, { accent: string; bg1: string; bg2: string }> = {
-  volt: { accent: "#5B8CFF", bg1: "#0A0A0A", bg2: "#10203F" },
+  volt: { accent: "#D4FF3A", bg1: "#0A0A0A", bg2: "#1A1D12" },
   flare: { accent: "#FF4A1C", bg1: "#0A0A0A", bg2: "#2A0E07" },
   bubble: { accent: "#E6E0D3", bg1: "#0A0A0A", bg2: "#24221E" },
-  sky: { accent: "#C9D9F5", bg1: "#0A0A0A", bg2: "#18202E" },
+  sky: { accent: "#9FC2FF", bg1: "#0A0A0A", bg2: "#141A24" },
 };
 
 function hash(s: string) {

@@ -1,0 +1,11 @@
+{"timestamp":"00:00:01.113","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:01.113","source":"Server","level":"LOG","message":"  We detected TypeScript in your project and reconfigured your tsconfig.json file for you."}
+{"timestamp":"00:00:01.113","source":"Server","level":"LOG","message":"  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:\n"}
+{"timestamp":"00:00:01.113","source":"Server","level":"LOG","message":"  \t- include was updated to add '.next-agent-a/types/**/*.ts'"}
+{"timestamp":"00:00:01.113","source":"Server","level":"LOG","message":"  \t- include was updated to add '.next-agent-a/dev/types/**/*.ts'"}
+{"timestamp":"00:00:01.113","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:01.241","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:05.675","source":"Server","level":"LOG","message":"○ Compiling /admin/login ..."}
+{"timestamp":"00:00:14.300","source":"Server","level":"LOG","message":"  Turbopack has seen frequent file updates and is waiting for the filesystem to settle (0.5s elapsed so far; last modified: \"/home/user/temp_careconnect/chaldod/.next-build/package.json\")."}
+{"timestamp":"00:00:18.897","source":"Server","level":"LOG","message":"  Turbopack has seen frequent file updates and is waiting for the filesystem to settle (0.5s elapsed so far; last modified: \"/home/user/temp_careconnect/chaldod/.next-build/cache/turbopack/v16.4.6-54b876b6/00000031.sst\")."}
+{"timestamp":"00:01:10.770","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}

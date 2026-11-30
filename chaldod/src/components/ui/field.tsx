@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 const control =
-  "w-full rounded-md border-2 border-border bg-card text-card-foreground px-4 text-base placeholder:text-muted-foreground/80 shadow-brutal-sm transition focus-visible:outline-none focus-visible:ring-0 focus:shadow-brutal focus:-translate-y-px aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg/30 disabled:opacity-60";
+  "w-full rounded-xl border border-foreground/15 bg-card text-card-foreground px-4 text-base placeholder:text-muted-foreground/70 transition focus-visible:outline-none focus:border-volt focus:ring-4 focus:ring-volt/20 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg/30 disabled:opacity-60";
 
 export function Input({ className, ...props }: React.ComponentProps<"input">) {
   return <input className={cn(control, "h-12", className)} {...props} />;
@@ -25,7 +25,7 @@ export function Select({ className, children, ...props }: React.ComponentProps<"
 }
 
 export function Label({ className, ...props }: React.ComponentProps<"label">) {
-  return <label className={cn("mb-1.5 block text-sm font-bold uppercase tracking-wide", className)} {...props} />;
+  return <label className={cn("mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground", className)} {...props} />;
 }
 
 /** Label + control + help + inline error, wired for screen readers. */

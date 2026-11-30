@@ -42,7 +42,7 @@ export function ImageUpload({
   }
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <div className={cn("relative overflow-hidden rounded-xl border-[3px] border-dashed border-border bg-muted", aspect)}>
+      <div className={cn("relative overflow-hidden rounded-lg border-2 border-dashed border-border bg-muted", aspect)}>
         {value ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={value} alt="" className="size-full object-cover" />
@@ -58,13 +58,13 @@ export function ImageUpload({
       <div className="flex flex-wrap gap-2">
         <label
           htmlFor={id}
-          className="press inline-flex h-10 items-center gap-2 rounded-xl border-[3px] border-ink bg-sky px-3 font-display text-lg text-ink shadow-brutal-sm focus-within:outline focus-within:outline-[3px] focus-within:outline-ring"
+          className="press inline-flex h-10 items-center gap-2 rounded-lg border-2 border-ink bg-sky px-3 font-display text-lg text-ink shadow-brutal-sm focus-within:outline focus-within:outline-[3px] focus-within:outline-ring"
         >
           <ImagePlus aria-hidden className="size-5" /> {value ? "Replace" : "Upload"} {label}
           <input id={id} ref={input} type="file" accept={ACCEPT_IMAGES} className="sr-only" onChange={(e) => pick(e.target.files)} disabled={busy} />
         </label>
         {value && (
-          <button type="button" onClick={() => onChange("")} className="press inline-flex h-10 items-center gap-1.5 rounded-xl border-[3px] border-border bg-card px-3 text-sm font-bold shadow-brutal-sm">
+          <button type="button" onClick={() => onChange("")} className="press inline-flex h-10 items-center gap-1.5 rounded-lg border-2 border-border bg-card px-3 text-sm font-bold shadow-brutal-sm">
             <Trash2 aria-hidden className="size-4" /> Remove
           </button>
         )}

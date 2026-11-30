@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Native/WASM DB drivers must stay as runtime requires, not bundled.
   serverExternalPackages: ["@electric-sql/pglite"],
+  // Lets several dev/test servers run side by side (each needs its own build dir).
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   turbopack: {
     rules: {

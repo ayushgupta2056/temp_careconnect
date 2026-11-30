@@ -183,7 +183,7 @@ export function EventDetailsForm({
                 </div>
               </div>
               {preview ? (
-                <div className="prose-admin min-h-40 rounded-xl border-[3px] border-border bg-background p-4 text-[15px] leading-relaxed [&_a]:underline [&_h1]:text-3xl [&_h2]:text-2xl [&_li]:ml-5 [&_ol]:list-decimal [&_p]:mb-3 [&_strong]:font-bold [&_ul]:list-disc">
+                <div className="prose-admin min-h-40 rounded-lg border-2 border-border bg-background p-4 text-[15px] leading-relaxed [&_a]:underline [&_h1]:text-3xl [&_h2]:text-2xl [&_li]:ml-5 [&_ol]:list-decimal [&_p]:mb-3 [&_strong]:font-bold [&_ul]:list-disc">
                   {v.description.trim() ? <ReactMarkdown>{v.description}</ReactMarkdown> : <p className="text-muted-foreground">Nothing to preview.</p>}
                 </div>
               ) : (
@@ -271,7 +271,7 @@ export function EventDetailsForm({
                 {ACCENTS.map((a) => (
                   <label key={a.v} className="relative w-14 cursor-pointer">
                     <input type="radio" name="accent" value={a.v} checked={v.accent === a.v} onChange={() => set("accent", a.v)} className="peer sr-only" />
-                    <span className={cn("grid size-12 place-items-center rounded-xl border-[3px] border-ink text-ink shadow-brutal-sm peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring", a.cls)}>
+                    <span className={cn("grid size-12 place-items-center rounded-lg border-2 border-ink text-ink shadow-brutal-sm peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring", a.cls)}>
                       {v.accent === a.v && <Check aria-hidden className="size-6" strokeWidth={3} />}
                     </span>
                     <span className="mt-1 block text-center text-xs font-semibold">{a.label}</span>
@@ -306,7 +306,7 @@ export function EventDetailsForm({
                 ))}
               </ul>
             )}
-            <label className="press inline-flex h-10 w-fit cursor-pointer items-center gap-2 rounded-xl border-[3px] border-ink bg-sky px-3 font-display text-lg text-ink shadow-brutal-sm focus-within:outline focus-within:outline-[3px] focus-within:outline-ring">
+            <label className="press inline-flex h-10 w-fit cursor-pointer items-center gap-2 rounded-lg border-2 border-ink bg-sky px-3 font-display text-lg text-ink shadow-brutal-sm focus-within:outline focus-within:outline-[3px] focus-within:outline-ring">
               {galleryBusy ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <ImagePlus className="size-5" aria-hidden />}
               {galleryBusy ? `Uploading ${galleryBusy}…` : "Add photos"}
               <input ref={galleryInput} type="file" multiple accept={ACCEPT_IMAGES} className="sr-only" onChange={(e) => addGallery(e.target.files)} disabled={!!galleryBusy} />

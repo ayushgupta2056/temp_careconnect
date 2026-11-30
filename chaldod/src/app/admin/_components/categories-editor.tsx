@@ -83,7 +83,7 @@ function CategoryRow({ c, index, total, onMove }: { c: AdminCategory; index: num
         <span className="text-sm font-bold tabular-nums">{formatINR(c.pricePaise)}</span>
         <div className="flex min-w-40 flex-1 items-center gap-2 text-sm">
           <span className="tabular-nums">{c.seatsSold}/{c.capacity} sold{c.seatsHeld ? ` · ${c.seatsHeld} held` : ""}</span>
-          <span className="h-2.5 w-full max-w-40 overflow-hidden rounded-full border-2 border-border bg-muted" aria-hidden>
+          <span className="h-2.5 w-full max-w-40 overflow-hidden rounded-sm bg-muted" aria-hidden>
             <span className="block h-full bg-volt" style={{ width: `${pct}%` }} />
           </span>
         </div>

@@ -13,7 +13,7 @@ export const TICKET_SIZE = { width: 1080, height: 1350 } as const;
 
 const INK = "#0A0A0A";
 const BONE = "#F4F1EA";
-const BLUE = "#2348C9";
+const LIME = "#D4FF3A";
 const MUTED = "#5E5A52";
 
 let fontPromise: Promise<Buffer> | null = null;
@@ -30,7 +30,7 @@ function clip(s: string, n: number) {
   return s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s;
 }
 
-/** The downloadable race-bib ticket (1080×1350 PNG). Editorial: ink, bone, one brand blue. */
+/** The downloadable race-bib ticket (1080×1350 PNG). Editorial: ink, paper, one lime accent. */
 export async function renderTicketImage(d: BookingDetail, headers?: Record<string, string>): Promise<ImageResponse> {
   const { booking, event } = d;
   const [font, qr] = await Promise.all([bebas(), qrDataUrl(signQrToken(booking.code, env.qrSecret), 880)]);
@@ -51,22 +51,22 @@ export async function renderTicketImage(d: BookingDetail, headers?: Record<strin
 
         <div style={{ display: "flex", fontSize: titleSize, lineHeight: 0.86, letterSpacing: 2, color: "#FFFFFF", marginTop: 34 }}>{title}</div>
 
-        {/* blue info band */}
-        <div style={{ display: "flex", background: BLUE, color: "#FFFFFF", marginTop: 34, padding: "26px 34px", gap: 40 }}>
+        {/* lime info band (ink text) */}
+        <div style={{ display: "flex", background: LIME, color: INK, marginTop: 34, padding: "26px 34px", gap: 40 }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            {label("DATE", "rgba(255,255,255,0.75)")}
+            {label("DATE", "rgba(10,10,10,0.7)")}
             <div style={{ display: "flex", fontSize: 64, lineHeight: 1 }}>{`${dp.day} ${dp.month} ${dp.year}`}</div>
             <div style={{ display: "flex", fontSize: 30, letterSpacing: 3 }}>{dp.weekday}</div>
           </div>
-          <div style={{ display: "flex", width: 3, background: "rgba(255,255,255,0.45)" }} />
+          <div style={{ display: "flex", width: 3, background: "rgba(10,10,10,0.35)" }} />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            {label("FLAG-OFF", "rgba(255,255,255,0.75)")}
+            {label("FLAG-OFF", "rgba(10,10,10,0.7)")}
             <div style={{ display: "flex", fontSize: 64, lineHeight: 1 }}>{formatEventTime(event.startsAt)}</div>
             <div style={{ display: "flex", fontSize: 30, letterSpacing: 3 }}>IST</div>
           </div>
-          <div style={{ display: "flex", width: 3, background: "rgba(255,255,255,0.45)" }} />
+          <div style={{ display: "flex", width: 3, background: "rgba(10,10,10,0.35)" }} />
           <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, width: 1 }}>
-            {label("VENUE", "rgba(255,255,255,0.75)")}
+            {label("VENUE", "rgba(10,10,10,0.7)")}
             <div style={{ display: "flex", fontSize: 38, lineHeight: 1.05, letterSpacing: 1 }}>{clip(venueLine(event).toUpperCase(), 60)}</div>
           </div>
         </div>

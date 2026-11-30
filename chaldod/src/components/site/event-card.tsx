@@ -37,7 +37,7 @@ export function EventCard({ e, index = 0 }: { e: EventView; index?: number }) {
     <article className="group relative">
       <Link
         href={`/events/${e.slug}`}
-        className="group/card flex h-full flex-col overflow-hidden rounded-lg border border-border/60 bg-card transition duration-300 hover:-translate-y-1 hover:border-volt hover:shadow-[0_18px_40px_-20px_rgba(91,140,255,.55)] dark:border-white/10"
+        className="group/card flex h-full flex-col overflow-hidden rounded-[18px] border border-border/60 bg-card transition duration-300 hover:-translate-y-1 hover:border-volt/70 hover:shadow-[0_24px_50px_-24px_rgba(212,255,58,.35)] dark:border-white/10"
         aria-label={`${e.title}, ${formatEventDate(e.startsAt)}${badge ? `, ${badge.label}` : ""}`}
       >
         <div className="relative aspect-[16/10] overflow-hidden">

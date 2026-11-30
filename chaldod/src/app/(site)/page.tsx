@@ -1,6 +1,6 @@
 import { Marquee } from "@/components/brand";
 import { Hero } from "@/components/site/hero";
-import { About, Faq, InstagramCta, PastRuns, UpcomingRuns } from "@/components/site/sections";
+import { About, Faq, InstagramCta, Manifesto, PastRuns, UpcomingRuns } from "@/components/site/sections";
 import { listPastEvents, listUpcomingEvents } from "@/lib/services/events";
 import { listGallery } from "@/lib/services/gallery";
 import { getContent } from "@/lib/services/settings";
@@ -29,8 +29,8 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Hero content={content} upcoming={upcoming} />
       <Marquee items={content.marquee} tone="volt" />
-      <Marquee items={content.marquee} tone="ink" reverse className="-mt-[3px]" />
       <UpcomingRuns events={upcoming} />
+      <Manifesto content={content} />
       <About content={content} />
       <PastRuns events={past} gallery={gallery.map((g) => ({ id: g.id, url: g.url, alt: g.alt, caption: g.caption, width: g.width, height: g.height }))} />
       <InstagramCta content={content} />

@@ -130,7 +130,7 @@ async function setStatus(tx: Tx, b: Booking, to: BookingStatus, actor: string, m
 
 /**
  * Releases holds of pending/failed bookings whose 15-min window passed.
- * Called on every event read + booking creation ("check on read"), and by /api/cron/release-holds.
+ * Called on every event read + booking creation ("check on read"), and by /api/cron/tick.
  */
 export async function releaseExpiredHolds(eventId?: string): Promise<number> {
   const db = await getDb();

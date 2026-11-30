@@ -38,8 +38,8 @@ export const DEFAULT_CONTENT: SiteContent = {
   },
   marquee: ["Chal દોડ", "Vadodara", "Run together", "Every pace", "Sunday mornings", "3K · 5K · 10K"],
   about: {
-    title: "Less excuses. More movement.",
-    body: "In a city known for its food culture and laid-back pace, Chal Dod gets Vadodara moving: one run at a time. Beginner-friendly 3Ks, 5Ks and our first 10K, run with crews from every corner of the city and finished with something worth showing up for: unlimited dosas, molten cookies, medals and music.\n\n[Replace with the full Chal Dod story from /public/brand/about.md]",
+    title: "Run with Vadodara.",
+    body: "In a city known for its food culture and laid-back pace, Chal Dod gets Vadodara moving: one run at a time. Beginner-friendly 3Ks, 5Ks and our first 10K, run with crews from every corner of the city and finished with something worth showing up for: unlimited dosas, molten cookies, medals and music.",
     values: [
       { title: "Every pace", body: "Run, jog or walk. First 3K or a new PB, nobody runs alone." },
       { title: "Show up", body: "Sunday mornings beat Sunday sleep-ins. Cross the line, flex the medal." },

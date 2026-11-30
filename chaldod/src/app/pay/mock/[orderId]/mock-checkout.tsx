@@ -73,7 +73,7 @@ export function MockCheckout(p: {
 
   return (
     <Shell>
-      <div className="flex items-start justify-between gap-4 border-b-[3px] border-border p-5">
+      <div className="flex items-start justify-between gap-4 border-b border-foreground/10 p-5">
         <div>
           <p className="font-display text-sm tracking-widest text-muted-foreground">Chal Dod</p>
           <p className="font-display text-3xl leading-none">{p.eventTitle}</p>
@@ -85,7 +85,7 @@ export function MockCheckout(p: {
       <fieldset className="flex flex-col gap-2 p-5" disabled={pending}>
         <legend className="mb-2 text-sm font-bold uppercase tracking-wide">Pay with</legend>
         {METHODS.map((m) => (
-          <label key={m.id} className={cn("brutal-sm flex cursor-pointer items-center gap-3 bg-card p-3 transition", method === m.id && "bg-volt text-ink")}>
+          <label key={m.id} className={cn("flex cursor-pointer items-center gap-3 rounded-[14px] border border-foreground/15 bg-card p-3 transition", method === m.id && "border-volt bg-volt text-ink")}>
             <input type="radio" name="method" value={m.id} checked={method === m.id} onChange={() => setMethod(m.id)} className="size-5 accent-ink" />
             <m.icon className="size-5" aria-hidden />
             <span className="font-bold">{m.label}</span>
@@ -129,9 +129,9 @@ export function MockCheckout(p: {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <main id="main" className="dot-grid grid min-h-dvh place-items-center bg-background px-4 py-10">
+    <main id="main" className="grid min-h-dvh place-items-center bg-background px-4 py-10">
       <div className="w-full max-w-md">
-        <div className="mb-4 flex items-center justify-center gap-2 rounded-xl border-[3px] border-ink bg-warning-bg px-4 py-2 text-center font-bold text-ink">
+        <div className="mb-4 flex items-center justify-center gap-2 rounded-full bg-warning-bg px-4 py-2 text-center text-sm font-bold text-ink">
           <FlaskConical className="size-5 shrink-0" aria-hidden /> TEST MODE: mock gateway, no real money moves
         </div>
         <div className="brutal overflow-hidden bg-card">{children}</div>

@@ -35,7 +35,7 @@ export function EventVolunteers({
         <h2 id="vol-h" className="mb-1 text-3xl">Assigned volunteers</h2>
         <p className="mb-4 text-sm text-muted-foreground">They sign in at <span className="font-mono">/scan/login</span> with their own account and can only check in this event&apos;s runners.</p>
         {volunteers.length === 0 ? (
-          <p className="rounded-xl border-2 border-dashed border-border p-4 text-sm">
+          <p className="rounded-lg border-2 border-dashed border-border p-4 text-sm">
             No volunteer accounts yet. <Link href="/admin/volunteers" className="font-semibold underline">Create one</Link>.
           </p>
         ) : (
@@ -44,7 +44,7 @@ export function EventVolunteers({
             <ul className="flex flex-col gap-2">
               {volunteers.map((v) => (
                 <li key={v.id}>
-                  <label className={cn("flex items-center gap-3 rounded-xl border-2 border-border px-3 py-2", sel.has(v.id) && "bg-volt text-ink border-ink", !v.active && "opacity-60")}>
+                  <label className={cn("flex items-center gap-3 rounded-lg border-2 border-border px-3 py-2", sel.has(v.id) && "bg-volt text-ink border-ink", !v.active && "opacity-60")}>
                     <input
                       type="checkbox"
                       className="size-5 accent-[var(--ink)]"
@@ -86,7 +86,7 @@ export function EventVolunteers({
       <section className="brutal-sm bg-card p-4 sm:p-5" aria-labelledby="pin-h">
         <h2 id="pin-h" className="mb-1 flex items-center gap-2 text-3xl"><KeyRound className="size-6" aria-hidden /> Scanner PIN</h2>
         <p className="mb-4 text-sm text-muted-foreground">A shared 4–8 digit PIN lets helpers without an account scan tickets for this event only. We store a hash, so the PIN can&apos;t be shown again after saving.</p>
-        <p className={cn("mb-4 inline-flex items-center gap-2 rounded-full border-2 border-ink px-3 py-1 text-sm font-bold text-ink", pinSet ? "bg-success-bg" : "bg-paper")} role="status">
+        <p className={cn("mb-4 inline-flex items-center gap-2 rounded-md px-2.5 py-1 text-sm font-bold text-ink", pinSet ? "bg-success-bg" : "bg-paper")} role="status">
           {pinSet ? <><CheckCircle2 className="size-4" aria-hidden /> PIN set ✓</> : <><XCircle className="size-4" aria-hidden /> No PIN</>}
         </p>
         <form
