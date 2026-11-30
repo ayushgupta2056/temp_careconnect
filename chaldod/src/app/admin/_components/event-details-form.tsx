@@ -306,7 +306,7 @@ export function EventDetailsForm({
                 ))}
               </ul>
             )}
-            <label className="press inline-flex h-10 w-fit cursor-pointer items-center gap-2 rounded-lg border-2 border-ink bg-sky px-3 font-display text-lg text-ink shadow-brutal-sm focus-within:outline focus-within:outline-[3px] focus-within:outline-ring">
+            <label className="press inline-flex h-10 w-fit cursor-pointer items-center gap-2 rounded-full border border-foreground/25 px-4 font-display text-lg text-foreground hover:border-foreground focus-within:outline focus-within:outline-[3px] focus-within:outline-ring">
               {galleryBusy ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <ImagePlus className="size-5" aria-hidden />}
               {galleryBusy ? `Uploading ${galleryBusy}…` : "Add photos"}
               <input ref={galleryInput} type="file" multiple accept={ACCEPT_IMAGES} className="sr-only" onChange={(e) => addGallery(e.target.files)} disabled={!!galleryBusy} />

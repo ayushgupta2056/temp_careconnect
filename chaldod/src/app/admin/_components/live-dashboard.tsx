@@ -96,7 +96,7 @@ function Tile({ label, value, sub, icon, tone, className }: { label: string; val
         <span aria-hidden className="[&_svg]:size-5">{icon}</span>
       </div>
       <div>
-        <div className="truncate font-display text-4xl leading-none tabular-nums sm:text-5xl">{value}</div>
+        <div className="font-display text-[clamp(1.9rem,3.2vw,3rem)] leading-none tabular-nums [overflow-wrap:anywhere]">{value}</div>
         {sub && <div className="mt-1 text-sm font-medium opacity-80">{sub}</div>}
       </div>
     </div>
@@ -138,7 +138,7 @@ export function LiveDashboard({ initial }: { initial: DashboardStats }) {
         <Tile className="lg:col-span-2" label="Registrations" value={nf.format(t.bookings)} sub="Confirmed bookings" icon={<Receipt />} />
         <Tile className="lg:col-span-2" label="Attendees" value={nf.format(t.attendees)} sub={`${nf.format(t.checkedIn)} checked in`} icon={<Users />} />
         <Tile className="lg:col-span-2" label="Est. Razorpay fees" value={formatINR(t.feesPaise)} sub="incl. GST on fee" icon={<Wallet />} />
-        <Tile className="lg:col-span-1" tone="bg-sky" label="Net" value={formatINR(t.netPaise)} sub="Gross − fees" icon={<Ticket />} />
+        <Tile className="lg:col-span-1" label="Net" value={formatINR(t.netPaise)} sub="Gross − fees" icon={<Ticket />} />
         <Tile className="lg:col-span-1" tone={stats.holds.bookings ? "bg-warning-bg" : undefined} label="On hold" value={nf.format(stats.holds.bookings)} sub={`${nf.format(stats.holds.seats)} seats in checkout`} icon={<Clock />} />
       </section>
 
