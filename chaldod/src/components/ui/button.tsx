@@ -1,0 +1,46 @@
+import { Slot } from "radix-ui";
+import { cva, type VariantProps } from "class-variance-authority";
+import { Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export const buttonVariants = cva(
+  "press inline-flex items-center justify-center gap-2 whitespace-nowrap font-display tracking-wide border-[3px] border-ink shadow-brutal rounded-xl text-ink select-none disabled:opacity-50 disabled:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
+  {
+    variants: {
+      variant: {
+        primary: "bg-volt",
+        flare: "bg-flare",
+        bubble: "bg-bubble",
+        sky: "bg-sky",
+        ink: "bg-ink text-paper border-ink",
+        paper: "bg-card text-card-foreground border-border",
+        ghost: "border-transparent shadow-none bg-transparent text-foreground hover:bg-muted hover:shadow-none hover:translate-x-0 hover:translate-y-0",
+        danger: "bg-danger-bg",
+      },
+      size: {
+        sm: "h-10 px-3 text-lg",
+        md: "h-12 px-5 text-xl",
+        lg: "h-14 px-7 text-2xl",
+        icon: "h-11 w-11 p-0 text-lg",
+      },
+    },
+    defaultVariants: { variant: "primary", size: "md" },
+  },
+);
+
+export type ButtonProps = React.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & { asChild?: boolean; loading?: boolean };
+
+export function Button({ className, variant, size, asChild, loading, children, disabled, ...props }: ButtonProps) {
+  const Comp = asChild ? Slot.Root : "button";
+  return (
+    <Comp className={cn(buttonVariants({ variant, size }), className)} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
+      {asChild ? children : (
+        <>
+          {loading && <Loader2 className="animate-spin" aria-hidden />}
+          {children}
+        </>
+      )}
+    </Comp>
+  );
+}
