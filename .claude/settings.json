@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(.claude/skills/ui-ux-pro-max/**)",
+      "Read(.claude/skills/ui-ux-pro-max/**)",
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py *)",
+      "Bash(python3 /home/user/temp_careconnect/.claude/skills/ui-ux-pro-max/scripts/search.py *)",
+      "Bash(cp -r /home/user/nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max /home/user/temp_careconnect/.claude/skills/)",
+      "Bash(rm -rf /home/user/temp_careconnect/.claude/skills/ui-ux-pro-max/scripts/tests)"
+    ]
+  }
+}
