@@ -252,6 +252,21 @@ export const scannerPins = pgTable(
   (t) => [index("scanner_pins_event_idx").on(t.eventId)],
 );
 
+/** Anonymous page views (no IPs stored; visitor = salted one-way hash). */
+export const pageViews = pgTable(
+  "page_views",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    at: ts("at").notNull().defaultNow(),
+    path: text("path").notNull(),
+    visitor: text("visitor").notNull(),
+    referrer: text("referrer"),
+    device: text("device"),
+    country: text("country"),
+  },
+  (t) => [index("page_views_at_idx").on(t.at), index("page_views_visitor_idx").on(t.visitor)],
+);
+
 export const siteContent = pgTable("site_content", {
   key: text("key").primaryKey(),
   value: jsonb("value").$type<unknown>().notNull(),

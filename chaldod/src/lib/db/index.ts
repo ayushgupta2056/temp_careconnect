@@ -26,6 +26,7 @@ async function create(): Promise<DB> {
     const postgres = (await import("postgres")).default;
     const client = postgres(env.databaseUrl, {
       max: Number(process.env.DB_POOL_MAX ?? 5),
+      onnotice: () => {}, // silence harmless "already exists, skipping" notices
       prepare: !/pooler\.supabase|:6543/.test(env.databaseUrl), // transaction pooler can't prepare
       // Render internal URLs and Supabase poolers differ in SSL support: try TLS, fall back. DB_SSL=require to force.
       ssl: /localhost|127\.0\.0\.1/.test(env.databaseUrl) ? false : process.env.DB_SSL === "require" ? "require" : "prefer",

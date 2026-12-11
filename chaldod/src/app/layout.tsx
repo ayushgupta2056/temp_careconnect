@@ -4,6 +4,7 @@ import "@fontsource-variable/source-sans-3/index.css";
 import "@fontsource-variable/anek-gujarati/wdth.css";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { Tracker } from "@/components/site/tracker";
 
 const APP_URL = (process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || "http://localhost:3000").replace(/\/$/, "");
 
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Providers>{children}</Providers>
+        <Tracker />
       </body>
     </html>
   );
